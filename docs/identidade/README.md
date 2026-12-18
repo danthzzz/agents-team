@@ -44,8 +44,17 @@ Todo componente é uma "figurinha":
 - área de toque com pelo menos 44 px;
 - foco marcado por um anel azul de 3 px.
 
+## Personagens: massinha impressa
+Aprovada pelo Danthzz em 18/12/2026. Cada agente é um brinquedo de massinha com acabamento de vinil, impresso como figurinha de gibi.
+- **Corpo de brinquedo** (Two Point Hospital): cabeça grande, pernas curtas, braços grossos, mãos de luva, tênis gordinhos e um ponto de brilho.
+- **Luz desenhada** (Monument Valley): lado claro e lado de sombra com corte seco, sombra azul-tinta, mais quente na pele. Não depende da luz da cena.
+- **Impressão de gibi** (Aranhaverso): retícula de pontos na sombra, nariz e linhas do sorriso como traço de tinta e animação em dois (12 poses por segundo).
+- **Silhueta própria** (Animal Crossing, de segunda mão): cada agente se reconhece pela forma.
+
+As fontes lidas estão em `plugins/time-base/skills/edna/formacao.md`.
+
 ## 3D
-- Sombreado toon em três tons, sem brilho nem metal.
+- No cenário, sombreado toon em três tons, sem brilho nem metal.
 - Contorno de tinta em tudo.
 - Paredes de papel e pisos de kraft.
 - Chão de caderno quadriculado.

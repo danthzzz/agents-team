@@ -86,6 +86,22 @@ Abri a página ou o arquivo e li a parte indicada.
 - **GOV.BR-DS, Web Components (GitLab)**: https://gitlab.com/govbr-ds
   - **Parte lida:** só a descrição do projeto. É a implementação em Web Components da versão 4 do Design System do governo.
 
+### Direção de arte de jogos e animação (para a "massinha impressa")
+- **Ken Wong, "The making of Monument Valley" (Creative Bloq, originalmente na Computer Arts 228)**: https://www.creativebloq.com/computer-arts/making-monument-valley-71412213
+  - **Parte lida:** o artigo inteiro. Paletas ajustadas olhando todas as telas impressas na parede como color script; o shader aplica a cor direto em vez de simular luz; câmera fixa; meta de que toda tela possa ser emoldurada.
+- **John Lau, "Monument Valley 3: Blurring art and design" (Unity)**: https://unity.com/en/resources/monument-valley-3-blurring-art-and-design
+  - **Parte lida:** a transcrição. Arte e design de fase iteram no mesmo objeto; cada fase deve parecer uma obra para a parede.
+- **"How Two Point Studios carved its simulation game niche" (Game Developer)**: https://www.gamedeveloper.com/business/how-two-point-studios-carved-its-simulation-game-niche
+  - **Parte lida:** o artigo inteiro. Estilo "intentionally 'naive'", pouco detalhe, personagens como brinquedos entre pessoa e plástico, como a "clayness" da Aardman; lógica de "Springfield"; visual que não envelhece.
+- **"Two Point Studios looks back at 10 years" (Shacknews)**: https://www.shacknews.com/article/150023/two-point-studios-10th-anniversary-interview
+  - **Parte lida:** a entrevista inteira. O humor de trocadilho é parte da identidade.
+- **"If It's Not Broke, Break It": a Imageworks em *Homem-Aranha no Aranhaverso* (Cartoon Brew)**: https://www.cartoonbrew.com/feature-film/if-its-not-broke-break-it-sony-imageworks-renegade-approach-to-spider-man-into-the-spider-verse-167321.html
+  - **Parte lida:** o artigo. Animação em dois em vez de a cada quadro, sem motion blur; linhas do rosto desenhadas "para a câmera" como parte da animação; processo de impressão offset na imagem final.
+- **"Swing into Another Dimension" (SIGGRAPH 2019, resumo da sessão)**: https://history.siggraph.org/learning/swing-into-another-dimension-the-making-of-spider-man-into-the-spider-verse-by-dimian-beveridge-clair-grochola-and-hendricks/
+  - **Parte lida:** o resumo. A mão do artista visível em cada quadro, com desalinhamentos e cores vazando.
+- **"The minds behind Animal Crossing: New Horizons" (Nintendo Life)**: https://www.nintendolife.com/news/2020/03/feature_the_minds_behind_animal_crossing_new_horizons
+  - **Parte lida:** o artigo. Só quem fez o quê na série; não fala de silhueta nem de proporção.
+
 ## De segunda mão
 
 Vi só no resumo de busca. Não abri a fonte.
@@ -97,6 +113,9 @@ Vi só no resumo de busca. Não abri a fonte.
 - **SBC, Referenciais de Formação para os Cursos de Graduação em Computação (2017):** 153 páginas, ISBN 978-85-7669-424-3, baseados na Resolução CNE/CES 05/2016. Só vi os metadados na busca.
 - **Artigo do WEI sobre o ensino de IHC nos cursos de Computação (SOL/SBC, artigo 10958):** propõe ementas de IHC para os cursos de Computação. Só vi o resumo na busca.
 - **Artigo da RBIE (2025) sobre o ensino de IHC no Brasil:** UX aparece nas disciplinas de IHC, com design de interface, acessibilidade e heurísticas. Só vi o resumo na busca.
+
+- **Animal Crossing: New Horizons, palestra da CEDEC 2020 (via Siliconera, Nintendo Soup, 4Gamer e Famitsu):** cada espécie com silhueta própria para ser reconhecida de longe e detalhe distribuído pelo papel do objeto. Os sites recusaram o acesso; só vi resumos de busca.
+- **Spider-Verse, ferramentas de retícula Hatcher e Thresher no Nuke (AWN):** só vi o resumo de busca; a AWN recusou o acesso.
 
 ## Não lido
 
