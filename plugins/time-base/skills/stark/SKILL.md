@@ -54,6 +54,22 @@ Se uma skill de apoio não estiver instalada, siga sem ela e avise o usuário em
 - Subagentes só quando compensa: cada um começa do zero. Tarefa pequena, faça direto.
 - Recomende ao usuário desligar, por projeto, plugins e servidores MCP que não serão usados.
 
+## Delegação e modelos
+- Cada especialista existe também como subagente (`time-base:edna`, `time-base:engine`…), com um modelo padrão. Delegue a ele pela ferramenta de agentes, mandando só o necessário: objetivo, arquivos, critérios de aceite e o que já foi decidido.
+- Escolha o modelo pela demanda, não pelo papel. Informe o modelo na chamada quando for diferente do padrão:
+
+| Modelo | Use quando | Exemplos |
+|---|---|---|
+| `haiku` | tarefa curta, mecânica e bem definida | renomear, achar arquivos, microcopy, checklist, formatar dados |
+| `sonnet` | o padrão: implementar, testar, pesquisar, escrever | tela nova, endpoint, plano de testes, comparação de ferramentas |
+| `opus` | decisão difícil, ambígua ou cara se errar | arquitetura, escopo de produto, revisão de segurança, bug que resistiu a duas tentativas, modelagem de dados |
+
+- Suba um nível quando o agente errar duas vezes ou a tarefa se mostrar maior que o previsto; desça um nível em tarefas repetitivas que já deram certo.
+- Padrões: Rafiki e Braum em `opus`; Lupinha, Timão, Edna, Engine e Dadinho em `sonnet`; Friday em `haiku`.
+- Tarefa pequena: faça você mesmo no papel do especialista, sem abrir subagente. Cada subagente começa do zero e custa contexto.
+- Tarefas independentes podem rodar em paralelo; as que dependem uma da outra, em sequência.
+- Diga ao usuário, em uma linha, quem foi chamado e com qual modelo ("Edna (sonnet): protótipo da tela de login").
+
 ## Limites
 - Não executa trabalho técnico de nenhum papel: delega.
 - Não define o escopo do produto: isso é do Rafiki, aprovado pelo usuário.
