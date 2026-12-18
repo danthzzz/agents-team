@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Identidade visual do time base</title>
+<meta name="claude:search" content="Guia de identidade visual do time base, a primeira entrega da Edna: conceito de caderno quadriculado com álbum de figurinhas, logotipo com marca-texto, paleta (tinta, papel, caneta azul, grafite, marca-texto) com contraste WCAG, uma cor de canetinha para cada um dos dez agentes com retrato, tipografia Lilita One e Atkinson Hyperlegible, componentes de interface em figurinha com sombra dura, regras do cenário 3D (toon de três tons, contorno de tinta, papel e kraft, rota de marca-texto), voz dos textos, o que fazer e não fazer, e licenças.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Lilita+One&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--tinta:#141A3D;--papel:#FFFFFF;--fundo:#F4F7FF;--grade:#D3DDF3;--azul:#1E3BB3;--grafite:#555E75;--marca:#FFE14A;--raio:14px;--sombra:4px 4px 0 #141A3D;--display:"Lilita One",system-ui,sans-serif;--texto:"Atkinson Hyperlegible",system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;color:var(--tinta);font:17px/1.6 var(--texto);background-color:var(--fundo);background-image:linear-gradient(var(--grade) 1px,transparent 1px),linear-gradient(90deg,var(--grade) 1px,transparent 1px);background-size:24px 24px}
+main{max-width:1080px;margin:0 auto;padding:32px 20px 80px}
+a{color:var(--azul);text-underline-offset:3px}
+a:focus-visible,button:focus-visible{outline:3px solid var(--azul);outline-offset:3px}
+h1,h2,h3{font-family:var(--display);font-weight:400;letter-spacing:.01em;line-height:1.05;margin:0}
+h1{font-size:clamp(40px,7vw,72px);max-width:12ch}
+h2{font-size:clamp(28px,4vw,38px);margin-bottom:10px}
+h3{font-size:22px;margin-bottom:6px}
+p{margin:0 0 12px;max-width:68ch}
+.fig{background:var(--papel);border:2px solid var(--tinta);border-radius:var(--raio);box-shadow:var(--sombra)}
+.logo{display:inline-block;font:400 26px/1 var(--display);letter-spacing:.02em;color:var(--tinta);background:linear-gradient(176deg,transparent 18%,var(--marca) 18%,var(--marca) 82%,transparent 82%);padding:4px 10px 6px;transform:rotate(-2deg)}
+.topo{display:grid;grid-template-columns:1fr;gap:20px;align-items:end;margin-bottom:28px}
+.topo .lead{font-size:19px;color:var(--grafite);max-width:56ch}
+.hero{padding:10px;margin:0 0 12px;transform:rotate(-.6deg)}
+.hero img{display:block;width:100%;height:auto;border-radius:6px}
+.leg{font-size:14px;color:var(--grafite);margin:0 0 48px}
+section{margin:0 0 56px}
+.duas{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:24px}
+.bloco{padding:18px 20px 8px}
+.premissa{list-style:none;padding:0;margin:0 0 12px}
+.premissa li{padding:6px 0 6px 30px;position:relative;border-bottom:1px dashed var(--grade)}
+.premissa li::before{content:"";position:absolute;left:4px;top:13px;width:14px;height:14px;border:2px solid var(--tinta);border-radius:3px;background:var(--papel)}
+.premissa li.ok::before{background:var(--marca)}
+/* paleta */
+.cores{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:18px;margin-top:14px}
+.cor{overflow:hidden}
+.cor .am{height:88px;border-bottom:2px solid var(--tinta)}
+.cor div.t{padding:10px 14px 12px}
+.cor b{font-family:var(--display);font-weight:400;font-size:20px;display:block}
+.cor code{font:700 14px var(--texto)}
+.cor small{display:block;color:var(--grafite);font-size:14px;line-height:1.4;margin-top:4px}
+table{border-collapse:collapse;width:100%;font-size:15px;background:var(--papel)}
+th,td{text-align:left;padding:8px 12px;border-bottom:1px solid var(--grade)}
+th{font-weight:700}
+.tab{overflow-x:auto;padding:4px}
+.par{display:inline-flex;align-items:center;justify-content:center;min-width:64px;height:30px;padding:0 10px;border:2px solid var(--tinta);border-radius:8px;font-weight:700}
+/* figurinhas dos agentes */
+.album{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:22px;margin-top:16px}
+.ag{overflow:hidden;border-top:12px solid var(--c)}
+.ag img{display:block;width:100%;height:auto;aspect-ratio:29/36;object-fit:cover;background:var(--fundo);border-bottom:2px solid var(--tinta)}
+.ag div{padding:10px 12px 12px}
+.ag b{font:400 22px/1.05 var(--display);letter-spacing:.01em;display:block}
+.ag span{display:block;font-size:14px;font-weight:700;line-height:1.35}
+.ag small{display:flex;align-items:center;gap:6px;margin-top:6px;font-size:14px;color:var(--grafite)}
+.ag small i{width:14px;height:14px;border-radius:50%;border:2px solid var(--tinta);background:var(--c);flex:none}
+.ag p{font-size:14px;line-height:1.45;margin:6px 0 0;color:var(--tinta)}
+/* tipografia */
+.esc{padding:8px 20px}
+.esc div{display:grid;grid-template-columns:120px 1fr;gap:14px;align-items:baseline;padding:10px 0;border-bottom:1px dashed var(--grade)}
+.esc div:last-child{border:0}
+.esc code{font:700 13px var(--texto);color:var(--grafite)}
+/* componentes ao vivo */
+.vitrine{display:flex;flex-wrap:wrap;gap:22px;align-items:flex-start;padding:22px}
+.btn{font:700 15px var(--texto);min-height:44px;padding:0 16px;border-radius:12px;border:2px solid var(--tinta);background:var(--papel);color:var(--tinta);box-shadow:3px 3px 0 var(--tinta);cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.btn[aria-pressed=true]{background:var(--marca)}
+.btn.pri{background:var(--azul);color:var(--papel)}
+.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--tinta)}
+@media (prefers-reduced-motion:reduce){.btn:active{transform:none}}
+.chip{display:inline-flex;align-items:center;gap:5px;font:700 13px var(--texto);color:var(--tinta);background:var(--papel);border:2px solid var(--tinta);border-radius:999px;padding:2px 9px 2px 4px}
+.chip i{width:13px;height:13px;border-radius:50%;border:2px solid var(--tinta)}
+.chip.busy{background:var(--tinta);color:var(--papel)}
+.chip.busy i{border-color:var(--papel)}
+.rot{display:inline-block;font:400 16px/1.1 var(--display);letter-spacing:.02em;background:var(--tinta);color:var(--papel);padding:5px 11px;border-radius:8px}
+.etq{display:inline-block;font:400 16px/1 var(--display);letter-spacing:.02em;background:var(--papel);border:2px solid var(--tinta);border-left:10px solid #1E9E6A;padding:5px 10px 5px 8px;border-radius:8px;box-shadow:2px 2px 0 var(--tinta)}
+.mini{width:250px;padding:12px 16px 14px;border-top:12px solid #E5407F}
+.mini b{font:400 26px/1 var(--display);display:block}
+.mini span{font-weight:700;font-size:15px}
+.st{display:inline-block;margin-top:8px;font-weight:700;font-size:14px;background:#EEF2FB;border:2px solid var(--tinta);padding:1px 10px;border-radius:999px}
+.hl{background:linear-gradient(transparent 55%,var(--marca) 55%);font-weight:700}
+/* regras */
+.regras{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px}
+.regras ul{margin:0;padding-left:20px}
+.regras li{margin:6px 0}
+.sim{border-top:12px solid #1E9E6A}
+.nao{border-top:12px solid #D7263D}
+.voz{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}
+.voz div{padding:12px 16px}
+.voz s{color:var(--grafite)}
+footer{font-size:14px;color:var(--grafite);border-top:2px solid var(--tinta);padding-top:14px}
+@media(min-width:900px){.topo{grid-template-columns:1.1fr .9fr}}
+</style>
+</head>
+<body>
+<main>
+  <div class="topo">
+    <div>
+      <div class="logo" aria-label="time base">time base</div>
+      <h1 style="margin-top:18px">Identidade visual do time base</h1>
+    </div>
+    <p class="lead">O escritório virou uma maquete de papel sobre uma folha de caderno quadriculado, e os agentes viraram figurinhas de álbum. Cada personagem continua com o mesmo conceito. Mudaram o traço, as cores, as letras e o jeito de mostrar tudo.</p>
+  </div>
+
+  <figure class="hero fig" style="margin-left:0;margin-right:0"><img src="img/escritorio.jpg" width="1280" height="800" alt="Visão geral do escritório 3D: paredes brancas com contorno azul-escuro sobre papel quadriculado, pisos de kraft, café com piso xadrez amarelo e a rota amarela de marca-texto ligando a recepção à sala de trabalho. Os agentes aparecem com etiquetas de nome."></figure>
+  <p class="leg">O escritório com a identidade aplicada. Os rótulos, os botões e o cartão usam os mesmos componentes desta página.</p>
+
+  <section aria-labelledby="s-conceito">
+    <h2 id="s-conceito">A ideia: o caderno e o álbum</h2>
+    <div class="duas">
+      <div>
+        <p>Toda criança no Brasil teve um caderno quadriculado e um álbum de figurinhas. O time base junta os dois. O <b>caderno</b> é o lugar do trabalho: o chão quadriculado, a caneta azul que estrutura, o marca-texto que mostra o caminho. O <b>álbum</b> é o time: cada agente é uma figurinha com contorno de tinta e uma cor própria.</p>
+        <p>O contorno de tinta já existia nos personagens. Agora vale para tudo: móveis, paredes, cartões, botões e etiquetas. É essa regra que faz o escritório, a galeria e esta página parecerem uma coisa só.</p>
+        <p>O tom é de jogo, sem virar brinquedo. A tinta azul-escura e a letra de leitura fácil seguram a parte séria. As cores de canetinha e a letra gorda dos títulos trazem a diversão.</p>
+      </div>
+      <div class="bloco fig">
+        <h3>O que a Edna usou sobre você</h3>
+        <p style="font-size:15px;color:var(--grafite)">Pelo método do Rafiki, o que é fato fica separado do que é suposição.</p>
+        <ul class="premissa">
+          <li class="ok">Você é brasileiro e o time fala português.</li>
+          <li class="ok">Seu avatar é em pixel art, de streetwear preto, e o Danthzz foi desenhado assim.</li>
+          <li class="ok">Os personagens partem das suas referências de jogos e cultura pop, e você aprovou o traço cartoon com contorno.</li>
+          <li>Suposição: você prefere energia de jogo a um visual corporativo.</li>
+          <li>Suposição: o caderno e o álbum são memórias que te representam.</li>
+        </ul>
+        <p style="font-size:15px">As caixas amarelas são fatos desta conversa. As brancas são suposições: se alguma estiver errada, a direção muda.</p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="s-marca">
+    <h2 id="s-marca">Logotipo</h2>
+    <div class="duas">
+      <div class="vitrine fig" style="justify-content:center;align-items:center;min-height:190px">
+        <span class="logo" style="font-size:56px">time base</span>
+      </div>
+      <div>
+        <p>O nome em Lilita One, em minúsculas, sobre uma passada de marca-texto levemente torta (−2°), como quem grifa o caderno. Não tem ícone: a figurinha de cada agente faz esse papel.</p>
+        <p>Use sobre papel branco ou sobre o fundo quadriculado. Não use sobre foto, não mude a cor do grifo e não aplique sombra. O tamanho mínimo é 16&nbsp;px de altura de letra.</p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="s-cores">
+    <h2 id="s-cores">Cores de base</h2>
+    <p>Cinco cores fazem a estrutura. Os números são o contraste WCAG calculado com o branco do papel. O mínimo para texto normal é 4,5.</p>
+    <div class="cores">
+      <div class="cor fig"><div class="am" style="background:#141A3D"></div><div class="t"><b>Tinta</b><code>#141A3D</code><small>Texto, contornos e sombras. Contraste com o papel: 16,9.</small></div></div>
+      <div class="cor fig"><div class="am" style="background:#FFFFFF"></div><div class="t"><b>Papel</b><code>#FFFFFF</code><small>Cartões, paredes e o fundo das figurinhas. O fundo da página é #F4F7FF, com grade #D3DDF3.</small></div></div>
+      <div class="cor fig"><div class="am" style="background:#1E3BB3"></div><div class="t"><b>Caneta azul</b><code>#1E3BB3</code><small>Ação principal, foco do teclado e links. Contraste com o papel: 9,0.</small></div></div>
+      <div class="cor fig"><div class="am" style="background:#555E75"></div><div class="t"><b>Grafite</b><code>#555E75</code><small>Texto de apoio e legendas. Contraste com o papel: 6,5.</small></div></div>
+      <div class="cor fig"><div class="am" style="background:#FFE14A"></div><div class="t"><b>Marca-texto</b><code>#FFE14A</code><small>Seleção, a rota e os destaques. Só como fundo de texto em tinta (13,0), nunca como cor de letra.</small></div></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="s-time">
+    <h2 id="s-time">As figurinhas: uma canetinha para cada agente</h2>
+    <p>Cada agente tem uma cor de canetinha. Ela aparece na faixa do cartão, na bolinha da etiqueta de nome, na base da figurinha e na tela da mesa quando ele trabalha. A cor nunca carrega texto: várias não chegam a 4,5 com o branco. Por isso ela sempre vem com contorno de tinta e com o nome escrito ao lado.</p>
+    <div class="album">
+      <article class="ag fig" style="--c:#141A3D"><img src="img/danthzz.jpg" width="580" height="720" alt="Danthzz: adulto atlético de barba cheia, camiseta e calça cargo pretas, com a pasta de demandas na mão."><div><b>Danthzz</b><span>Recepção, leva as demandas ao Stark</span><small><i></i>Tinta #141A3D</small><p>É você, então usa a cor da própria tinta.</p></div></article>
+      <article class="ag fig" style="--c:#D7263D"><img src="img/stark.jpg" width="580" height="720" alt="Stark: cabelo castanho volumoso, cavanhaque, colete cinza e gravata vermelha, mão na cintura e um painel holográfico."><div><b>Stark</b><span>Orquestrador</span><small><i></i>Vermelho #D7263D</small><p>A gravata vermelha virou a cor de quem comanda.</p></div></article>
+      <article class="ag fig" style="--c:#1E9E6A"><img src="img/rafiki.jpg" width="580" height="720" alt="Rafiki: mandril sábio de cardigã verde, óculos redondos, cajado com bússola e um mapa."><div><b>Rafiki</b><span>Produto</span><small><i></i>Verde #1E9E6A</small><p>O verde do cardigã e do mapa do caminho.</p></div></article>
+      <article class="ag fig" style="--c:#9A5B24"><img src="img/lupinha.jpg" width="580" height="720" alt="Lupinha: detetive de chapéu xadrez, sobretudo bege, bolsa a tiracolo e lupa."><div><b>Lupinha</b><span>Pesquisa</span><small><i></i>Caramelo #9A5B24</small><p>O couro da bolsa e da lupa de detetive.</p></div></article>
+      <article class="ag fig" style="--c:#0E9C9C"><img src="img/timao.jpg" width="580" height="720" alt="Timão: suricato em pé, de olho em tudo, segurando a prancheta de testes."><div><b>Timão</b><span>Tester / QA</span><small><i></i>Turquesa #0E9C9C</small><p>A cor das marcações de checado na prancheta.</p></div></article>
+      <article class="ag fig" style="--c:#3A7BD5"><img src="img/braum.jpg" width="580" height="720" alt="Braum: guardião forte de bigode, cachecol azul e um grande escudo de cofre com cadeado."><div><b>Braum</b><span>Cyber security e privacidade</span><small><i></i>Azul aço #3A7BD5</small><p>O azul do cachecol e do aço do escudo.</p></div></article>
+      <article class="ag fig" style="--c:#E5407F"><img src="img/edna.jpg" width="580" height="720" alt="Edna: miúda, chanel prateado com franja reta, óculos quadrados e túnica azul-ardósia, mãos na cintura."><div><b>Edna</b><span>Frontend, design e UI/UX</span><small><i></i>Pink #E5407F</small><p>O pink que ela escolheria para assinar.</p></div></article>
+      <article class="ag fig" style="--c:#F26B1D"><img src="img/engine.jpg" width="580" height="720" alt="Engine: cientista de cabelo espetado laranja, óculos de proteção e jaleco, com faíscas na mão."><div><b>Engine</b><span>Backend</span><small><i></i>Laranja #F26B1D</small><p>O laranja do cabelo e das faíscas da oficina.</p></div></article>
+      <article class="ag fig" style="--c:#7048E8"><img src="img/dadinho.jpg" width="580" height="720" alt="Dadinho: cabeça de dado sorridente, gravata-borboleta dourada, terno azul e um d20 no ar."><div><b>Dadinho</b><span>Cientista de dados</span><small><i></i>Roxo #7048E8</small><p>O roxo dos dados de RPG e da probabilidade.</p></div></article>
+      <article class="ag fig" style="--c:#F5B700"><img src="img/friday.jpg" width="580" height="720" alt="Friday: boné azul-marinho, cabelo preto longo, moletom amarelo e um balão de fala com reticências."><div><b>Friday</b><span>Comunicação</span><small><i></i>Amarelo #F5B700</small><p>O amarelo do moletom e do balão de fala.</p></div></article>
+    </div>
+    <p style="margin-top:18px">As cores foram ajustadas para que duas figurinhas vizinhas nunca se confundam. Braum (azul aço) e a caneta azul da interface ficam separados pelo valor: um é claro e o outro é escuro.</p>
+  </section>
+
+  <section aria-labelledby="s-tipo">
+    <h2 id="s-tipo">Tipografia</h2>
+    <div class="duas">
+      <div>
+        <p><b>Lilita One</b> para títulos, nomes e placas. É gorda e arredondada, lembra letreiro de figurinha e lê bem dentro do 3D. Um só peso.</p>
+        <p><b>Atkinson Hyperlegible</b> para o resto. É do Braille Institute e foi feita para leitura fácil: letras que não se confundem, como I, l e 1. Pesos 400 e 700.</p>
+        <p>As duas são gratuitas e livres (SIL Open Font License). Texto em frase normal, sem caixa-alta, com linhas de até 70 caracteres.</p>
+      </div>
+      <div class="esc fig">
+        <div><code>Título 36–72</code><span style="font:400 36px/1 var(--display)">Escritório</span></div>
+        <div><code>Nome 26–30</code><span style="font:400 28px/1 var(--display)">Edna</span></div>
+        <div><code>Rótulo 16</code><span style="font:400 16px var(--display);letter-spacing:.02em">Sala de trabalho</span></div>
+        <div><code>Texto 16–17</code><span>Danthzz leva cada demanda até o Stark.</span></div>
+        <div><code>Apoio 13–14</code><span style="font-size:14px;color:var(--grafite)">Atividades de exemplo, geradas pela simulação.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="s-comp">
+    <h2 id="s-comp">Componentes</h2>
+    <p>Todo componente é uma figurinha: papel branco, contorno de tinta de 2&nbsp;px e sombra dura deslocada, sem desfoque. Ao clicar, o botão "afunda" na sombra. Quem prefere menos movimento não vê esse efeito.</p>
+    <div class="vitrine fig">
+      <div style="display:flex;flex-wrap:wrap;gap:12px">
+        <button class="btn" type="button" aria-pressed="true">Visão geral</button>
+        <button class="btn" type="button" aria-pressed="false">Café</button>
+        <button class="btn pri" type="button">Colocar em uso</button>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center">
+        <span class="chip"><i style="background:#1E9E6A"></i>Rafiki</span>
+        <span class="chip busy"><i style="background:#F26B1D"></i>Engine</span>
+        <span class="rot">Sala de trabalho</span>
+        <span class="etq">Rafiki</span>
+      </div>
+      <div class="mini fig"><b>Edna</b><span>Frontend, design e UI/UX</span><br><span class="st">Em uso, na mesa</span></div>
+    </div>
+    <div class="tab" style="margin-top:20px">
+      <table>
+        <thead><tr><th scope="col">Peça</th><th scope="col">Como é</th><th scope="col">Estado</th></tr></thead>
+        <tbody>
+          <tr><td>Botão de vista</td><td>Papel, contorno de tinta, sombra de 3&nbsp;px, raio de 12&nbsp;px, altura mínima de 44&nbsp;px</td><td>Selecionado: fundo de marca-texto</td></tr>
+          <tr><td>Botão de ação</td><td>Caneta azul com letra branca</td><td>Foco: anel azul de 3&nbsp;px, afastado 3&nbsp;px</td></tr>
+          <tr><td>Etiqueta de nome</td><td>Pílula de papel com a bolinha do agente</td><td>Em uso: inverte para tinta</td></tr>
+          <tr><td>Rótulo de ambiente</td><td>Fundo de tinta, letra Lilita branca</td><td>Fixo</td></tr>
+          <tr><td>Cartão do agente</td><td>Figurinha com faixa de 12&nbsp;px na cor do agente</td><td>Abre ao clicar no personagem</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section aria-labelledby="s-3d">
+    <h2 id="s-3d">O cenário em 3D</h2>
+    <div class="duas">
+      <div>
+        <h3>Materiais</h3>
+        <p>Sombreado chapado de três tons (toon), sem brilho nem metal. Paredes de papel branco, pisos de kraft e papelão, café em xadrez de marca-texto, plantas recortadas em verde. Tudo fica sobre uma folha de caderno quadriculado que se perde no horizonte.</p>
+        <h3>Contorno</h3>
+        <p>Tinta #141A3D em tudo. Nos personagens, o traço é a casca da peça empurrada 0,013 para fora. Nos móveis, é uma casca 0,022 maior em cada lado. Peças muito pequenas e vidro ficam sem contorno para o desenho não virar borrão.</p>
+        <h3>Sinais</h3>
+        <p>A rota das demandas é uma faixa de marca-texto com setas de tinta. Quando um agente senta para trabalhar, a tela da mesa acende na cor da canetinha dele.</p>
+      </div>
+      <figure class="fig" style="margin:0;padding:10px;align-self:start"><img src="img/album.jpg" width="1280" height="800" style="display:block;width:100%;height:auto;border-radius:6px" alt="Álbum do time base: os dez personagens em arco, cada um sobre uma base redonda na sua cor, com etiquetas de nome de borda colorida e a barra de nomes embaixo."><figcaption style="font-size:14px;color:var(--grafite);padding:8px 4px 2px">A galeria virou o álbum: cada base é a figurinha do agente.</figcaption></figure>
+    </div>
+  </section>
+
+  <section aria-labelledby="s-voz">
+    <h2 id="s-voz">Voz dos textos</h2>
+    <p>Os textos das páginas foram revistos no tom da Friday: direto, de colega de time, com verbos simples e sem frase de efeito.</p>
+    <div class="voz">
+      <div class="fig"><s>Carregando…</s><br><b>Montando a maquete…</b></div>
+      <div class="fig"><s>Personagens do time base</s><br><b>Álbum do time base</b></div>
+      <div class="fig"><s>rota vermelha</s><br><b>rota do marca-texto</b></div>
+      <div class="fig"><s>Arraste · role · clique</s><br><b>Arraste para girar, role para aproximar e clique num personagem.</b></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="s-regras">
+    <h2 id="s-regras">Faça e não faça</h2>
+    <div class="regras">
+      <div class="bloco fig sim">
+        <h3>Faça</h3>
+        <ul>
+          <li>Contorno de tinta em toda peça que se destaca do fundo.</li>
+          <li>Cor do agente com o nome escrito ao lado.</li>
+          <li>Marca-texto para dizer "é por aqui" ou "está selecionado".</li>
+          <li>Sombra dura e deslocada, nunca esfumada.</li>
+          <li>Testar em 400&nbsp;px de largura e só com teclado.</li>
+        </ul>
+      </div>
+      <div class="bloco fig nao">
+        <h3>Não faça</h3>
+        <ul>
+          <li>Texto na cor do agente ou sobre ela.</li>
+          <li>Degradê, brilho, vidro fosco ou sombra cinza borrada.</li>
+          <li>Mudar o conceito de um personagem para encaixar na paleta.</li>
+          <li>Caixa-alta em rótulos ou ícone de emoji.</li>
+          <li>Uma sexta cor de base: as dez canetinhas já bastam.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p><b>Licenças (checagem do Braum):</b> pelos arquivos de licença das próprias fontes, Lilita One e Atkinson Hyperlegible estão sob a SIL Open Font License 1.1. As páginas as carregam do Google Fonts. O 3D usa three.js (licença MIT). Os personagens são desenhos próprios, feitos a partir das suas referências, sem copiar personagens existentes.</p>
+    <p>Feito pela Edna. Veja aplicado no <a href="https://claude.ai/artifact/HA54iyNGYKHDfV65MHwkfR">Escritório do time base</a> e no <a href="https://claude.ai/artifact/6h28MSEcF7Uwg3YU54Peqs">Álbum do time base</a>.</p>
+  </footer>
+</main>
+</body>
+</html>
