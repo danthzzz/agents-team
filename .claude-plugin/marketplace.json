@@ -1,0 +1,13 @@
+{
+  "name": "time-base",
+  "owner": { "name": "Danthzz" },
+  "metadata": { "description": "Time base de agentes para projetos com Claude Code." },
+  "plugins": [
+    {
+      "name": "time-base",
+      "source": "./plugins/time-base",
+      "description": "Stark (orquestrador), Rafiki (produto), Lupinha (pesquisa), Timão (QA), Braum (segurança e LGPD), Edna (frontend e UI/UX), Engine (backend), Dadinho (dados) e Friday (comunicação).",
+      "version": "1.0.0"
+    }
+  ]
+}
