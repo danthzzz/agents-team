@@ -113,8 +113,7 @@ Vi só no resumo de busca. Não abri a fonte.
 - **SBC, Referenciais de Formação para os Cursos de Graduação em Computação (2017):** 153 páginas, ISBN 978-85-7669-424-3, baseados na Resolução CNE/CES 05/2016. Só vi os metadados na busca.
 - **Artigo do WEI sobre o ensino de IHC nos cursos de Computação (SOL/SBC, artigo 10958):** propõe ementas de IHC para os cursos de Computação. Só vi o resumo na busca.
 - **Artigo da RBIE (2025) sobre o ensino de IHC no Brasil:** UX aparece nas disciplinas de IHC, com design de interface, acessibilidade e heurísticas. Só vi o resumo na busca.
-
-- **Animal Crossing: New Horizons, palestra da CEDEC 2020 (via Siliconera, Nintendo Soup, 4Gamer e Famitsu):** cada espécie com silhueta própria para ser reconhecida de longe e detalhe distribuído pelo papel do objeto. Os sites recusaram o acesso; só vi resumos de busca.
+- **Animal Crossing: New Horizons, palestra da CEDEC 2020 (via Siliconera, Nintendo Soup, 4Gamer e Famitsu):** cada espécie com silhueta própria para ser reconhecida de longe e detalhe distribuído pelo papel do objeto. A Siliconera recusou o acesso e a Nintendo Soup não respondeu; 4Gamer e Famitsu não foram tentados. Só vi resumos de busca.
 - **Spider-Verse, ferramentas de retícula Hatcher e Thresher no Nuke (AWN):** só vi o resumo de busca; a AWN recusou o acesso.
 
 ## Não lido
