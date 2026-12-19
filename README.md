@@ -46,6 +46,11 @@ Além das skills, o plugin traz cada especialista como subagente (`time-base:raf
 
 O Stark troca o modelo a cada tarefa conforme a demanda: `haiku` para tarefas mecânicas, `sonnet` para o trabalho normal e `opus` para decisões difíceis. Ele sobe um nível depois de duas falhas e anuncia quem atua e com qual modelo, por exemplo "Edna (sonnet): protótipo do login". Para mudar um padrão, edite o campo `model` em `plugins/time-base/agents/<nome>.md`.
 
+## Escritório e identidade visual
+
+- [`docs/escritorio/`](docs/escritorio/): escritório 3D interativo do time.
+- [`docs/identidade/`](docs/identidade/): identidade visual do time.
+
 ## CLAUDE.md modelo
 
 Copie [`templates/CLAUDE.md`](templates/CLAUDE.md) para a raiz de cada projeto e preencha as seções do fim (sobre o projeto, stack, especialistas, convenções). Ele faz o Claude seguir o fluxo do time sem você precisar lembrar.
