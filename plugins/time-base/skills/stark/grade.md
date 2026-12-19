@@ -16,7 +16,7 @@ Nenhuma disciplina está concluída.
 
 | # | Disciplina | O que aprende | Fonte | Exercício prático | Situação |
 |---|---|---|---|---|---|
-| 1 | Processos e ciclos de vida de software | Modelos de ciclo de vida, processos de desenvolvimento e quando cada um serve | USP MAC0332 (ementa lida); SWEBOK V4 cap. 10 (não lido); Valente cap. 2 (não lido) | Para um projeto do usuário, comparar dois processos possíveis e justificar a escolha em meia página | começada |
+| 1 | Processos e ciclos de vida de software | Modelos de ciclo de vida, processos de desenvolvimento e quando cada um serve | USP MAC0332 (ementa lida); Valente, cap. 2, seções 2.1 e 2.6 (lidas); SWEBOK V4 cap. 10 (não lido) | Para um projeto do usuário, comparar dois processos possíveis e justificar a escolha em meia página, conferindo os casos da seção 2.6 de Valente em que práticas ágeis não servem | começada |
 | 2 | Valores e princípios ágeis | Os 4 valores e os 12 princípios; o que muda na prática do time | Manifesto Ágil e princípios (lidos); USP MAC0472 | Revisar um plano de trabalho já feito e apontar qual princípio cada decisão segue ou fere | começada |
 | 3 | Scrum | Papéis, eventos com limite de tempo, artefatos e seus compromissos | Scrum Guide 2020 (lido) | Montar a Sprint de uma semana de um projeto: Sprint Goal, itens, Definition of Done e a duração proporcional de cada evento | começada |
 | 4 | Kanban e fluxo | Definition of Workflow, limite de WIP, SLE e as quatro métricas de fluxo | Kanban Guide (lido) | Desenhar o quadro do time base com estados, limite de WIP por coluna e um SLE inicial | começada |

@@ -16,6 +16,10 @@ Abri a página ou o arquivo e li a parte indicada.
 - **ACM/IEEE-CS/AAAI CS2023, área Software Engineering (SE), versão Gamma**: https://csed.acm.org/wp-content/uploads/2023/09/SE-Version-Gamma.pdf
   - **Parte lida:** as mudanças em relação ao currículo anterior (mais foco em participação, comunicação e colaboração no time e menos em liderança e gestão de projetos), a lista das unidades (Teamwork, Tools, Requirements, Design, Construction, Validation, Refactoring, Reliability, Formal Methods) e a unidade SE-Teamwork inteira com os resultados de aprendizagem: comunicação, conflito, papéis e responsabilidades, processos do time (responsáveis, estimativa, estrutura de reuniões, cronograma), pauta de reunião, interface com partes interessadas e riscos de times distribuídos.
 
+### Livros gratuitos indicados pelos currículos
+- **Marco Tulio Valente, *Engenharia de Software Moderna*, cap. 2 Processos (livro gratuito, bibliografia da USP MAC0332)**: https://engsoftmoderna.info/cap2.html
+  - **Parte lida:** a abertura, a seção 2.1 (por que processos importam: sistemas atuais são complexos demais para uma pessoa só), o sumário do capítulo (Manifesto Ágil; XP com valores, princípios e práticas; Scrum; Kanban com cálculo de WIP e Lei de Little) e a seção 2.6 inteira, sobre quando não usar práticas ágeis: design incremental sem visão inicial do sistema, histórias quando o domínio é novo, cliente embutido quando os requisitos são estáveis, documentação leve em sistemas críticos que exigem certificação, times auto-organizados em culturas hierárquicas e contratos de escopo aberto.
+
 ### Guias oficiais e referências da área
 - **The Scrum Guide (Schwaber e Sutherland, novembro de 2020), PDF**: https://scrumguides.org/docs/scrumguide/v2020/2020-Scrum-Guide-US.pdf
   - **Parte lida:** teoria (empirismo e lean; transparência, inspeção e adaptação), valores, o time (um Scrum Master, um Product Owner e Developers, sem subtimes, em geral 10 pessoas ou menos), os eventos com seus limites de tempo (Sprint de um mês ou menos; Sprint Planning até 8 h; Daily Scrum de 15 min; Sprint Review até 4 h; Retrospective até 3 h, para Sprints de um mês) e os artefatos com seus compromissos (Product Backlog e Product Goal; Sprint Backlog e Sprint Goal; Increment e Definition of Done).
@@ -35,7 +39,7 @@ Vi só no resumo de busca ou numa lista. Não abri a fonte.
 ## Não lido
 
 São fontes importantes que não consegui acessar ou ler.
-- **Valente, *Engenharia de Software Moderna*** (livro gratuito, bibliografia da USP MAC0332): o site engsoftmoderna.info está bloqueado nesta sessão. Para liberar, autorize o site; o livro é gratuito.
+- **Demais capítulos de *Engenharia de Software Moderna*** e as seções 2.3 a 2.5 e 2.7 do cap. 2: o livro é gratuito e o site está liberado, mas ainda não li.
 - **Livros pagos da bibliografia da USP:** Brooks, *The Mythical Man-Month*; Cockburn, *Agile Software Development: The Cooperative Game*; Derby e Larsen, *Agile Retrospectives*; Beck, *Extreme Programming Explained*. Se você tiver, me mande o arquivo.
 - **Norma:** PMI, *PMBOK Guide* (7ª ed.), e ISO 21502 (gestão de projetos). São pagas.
 - **Pesquisas sobre eficácia de times** (por exemplo, o projeto Aristotle do Google): não procurei nesta rodada.

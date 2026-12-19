@@ -19,6 +19,13 @@ Abri a página ou o arquivo e li a parte indicada.
 - **GOV.UK Service Manual, Writing for user interfaces**: https://www.gov.uk/service-manual/design/writing-for-user-interfaces
   - **Parte lida:** a página principal. Linguagem clara serve até a especialistas; nomear o serviço com as palavras do usuário; as pessoas passam os olhos, então comece com menos e só acrescente ajuda se a pesquisa mostrar a necessidade; se precisa explicar a interface, conserte a interface; palavras importantes primeiro ("Senha errada", não "Você digitou a senha errada"); só pedir desculpas quando algo sério deu errado.
 
+- **GOV.UK, A to Z style guide**: https://www.gov.uk/guidance/style-guide/a-to-z (redireciona para guidance.publishing.service.gov.uk)
+  - **Parte lida:** os verbetes Active voice (usar voz ativa), Numbers (números em algarismos, por extenso no começo da frase) e Words to avoid (trocar palavras vagas por verbos concretos: "collaborate" por "work with", "deliver" por "make" ou "provide", "empower" por "allow").
+- **GOV.UK, Writing guidelines: Use clear language**: https://guidance.publishing.service.gov.uk/writing-to-gov-uk-standards/writing-guidelines/clear-language/
+  - **Parte lida:** a página inteira. Linguagem simples é obrigatória no GOV.UK porque muitos adultos têm dificuldade de leitura; a pesquisa citada mostra que 80% preferem frases claras e que, quanto mais especialista a pessoa, maior essa preferência; palavras curtas no lugar de formais; termos técnicos explicados na primeira vez; evitar palavras terminadas em "-ion" e "-ment"; usar contrações, mas não as negativas, que muitos leem errado; "must" para obrigação legal.
+- **Digital.gov (EUA), Plain language guides**: https://digital.gov/guides/plain-language e https://digital.gov/guides/plain-language/writing
+  - **Parte lida:** a apresentação (o Plain Writing Act de 2010 obriga o governo dos EUA a escrever para o público; o conteúdo do antigo plainlanguage.gov foi levado para cá e o original está arquivado no GitHub) e o guia de escrita: voz ativa deixa claro quem faz o quê ("Você deve fazer", não "Deve ser feito"); a voz passiva cabe quando não há agente além da própria lei; o presente deixa o texto mais direto que o condicional e o futuro.
+
 ### Guias de estilo e referências da área
 - **Mailchimp Content Style Guide, Voice and Tone**: https://styleguide.mailchimp.com/voice-and-tone/
   - **Parte lida:** a diferença entre voz (a mesma sempre) e tom (muda com a situação e com o estado emocional de quem lê) e a descrição da voz da marca (direta, genuína, "tradutora" do jargão, humor seco).
@@ -38,8 +45,7 @@ Vi só no resumo de busca ou numa lista. Não abri a fonte.
 ## Não lido
 
 São fontes importantes que não consegui acessar ou ler.
-- **GOV.UK Style guide (A to Z) e Writing for GOV.UK:** redirecionam para um site bloqueado nesta sessão.
-- **plainlanguage.gov e digital.gov (Federal Plain Language Guidelines, EUA):** redirecionam para um site bloqueado nesta sessão.
+- **Demais páginas das Writing guidelines do GOV.UK** (títulos, resumos, estrutura, links, tom) e **os guias de princípios, design e teste do digital.gov:** o site está liberado, mas ainda não li.
 - **Guia de linguagem simples do gov.br:** o endereço que tentei deu 404.
 - **Currículo universitário de redação ou comunicação** (por exemplo, cursos de escrita do MIT): o endereço que tentei no OCW deu 404.
 - **Livros pagos:** Podmajersky, *Strategic Writing for UX*; Yifrah, *Microcopy: The Complete Guide*; Fischer, *Linguagem simples*. Se você tiver, me mande o arquivo.

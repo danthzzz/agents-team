@@ -3,7 +3,7 @@
 A grade foi montada a partir do currículo que li de verdade, listado em [formacao.md](formacao.md):
 - ACM/IEEE-CS/AAAI CS2023, Society, Ethics and Professionalism, unidade SEP-Communication.
 
-Disciplinas marcadas como **complementar** vêm de lei (Política Nacional de Linguagem Simples), de órgãos oficiais (GOV.UK) ou de guias de estilo e pesquisa da área (Mailchimp, Microsoft, NN/g), não de um currículo universitário.
+Disciplinas marcadas como **complementar** vêm de lei (Política Nacional de Linguagem Simples), de órgãos oficiais (GOV.UK, digital.gov) ou de guias de estilo e pesquisa da área (Mailchimp, Microsoft, NN/g), não de um currículo universitário.
 
 **Situação:**
 - **por estudar:** ainda não estudada;
@@ -14,7 +14,7 @@ Nenhuma disciplina está concluída.
 
 | # | Disciplina | O que aprende | Fonte | Exercício prático | Situação |
 |---|---|---|---|---|---|
-| 1 | Linguagem simples (complementar) | As 18 técnicas: ordem direta, frases curtas, uma ideia por parágrafo, voz ativa, o mais importante primeiro, testar com o público | Lei 15.263/2025 (lida) | Reescrever um texto longo de um produto do usuário aplicando as técnicas e testar com uma pessoa do público | começada |
+| 1 | Linguagem simples (complementar) | As 18 técnicas: ordem direta, frases curtas, uma ideia por parágrafo, voz ativa, o mais importante primeiro, testar com o público | Lei 15.263/2025 (lida); GOV.UK, Use clear language e Words to avoid (lidos); digital.gov, writing (lido) | Reescrever um texto longo de um produto do usuário aplicando as técnicas e testar com uma pessoa do público | começada |
 | 2 | Escrita para interfaces (complementar, com a Edna) | Botões, ajuda, mensagens de erro e estados vazios; palavras importantes primeiro | GOV.UK, Writing for user interfaces (lido); Microsoft, Top 10 tips (lido) | Revisar todas as mensagens de erro de um app: dizer o que aconteceu e como resolver, sem culpar o usuário | começada |
 | 3 | Como as pessoas leem na tela (complementar) | Passar os olhos, palavras-chave, credibilidade, evitar marketês | Nielsen, How Users Read on the Web (início lido) | Reescrever uma landing page para quem passa os olhos e comparar o tempo de achar a informação principal | começada |
 | 4 | Voz e tom (complementar) | Voz fixa, tom que muda com a situação e o estado de quem lê | Mailchimp, Voice and Tone (lido) | Guia de voz e tom de um projeto do usuário com 3 situações (sucesso, erro, aviso legal) | começada |

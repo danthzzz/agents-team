@@ -35,7 +35,7 @@ Vi só no resumo de busca ou numa lista. Não abri a fonte.
 ## Não lido
 
 São fontes importantes que não consegui acessar ou ler.
-- **O livro *An Introduction to Statistical Learning* em si:** é gratuito, mas o PDF fica em hastie.su.domains, que não está liberado nesta sessão. Para liberar, autorize o site.
+- **O livro *An Introduction to Statistical Learning* em si:** é gratuito. A página de download em hastie.su.domains já abre, mas manda o PDF para o Google Drive (drive.google.com), que não está liberado nesta sessão. Se preferir, baixe o PDF e me mande o arquivo.
 - **Experimentos A/B:** Kohavi, Tang e Xu, *Trustworthy Online Controlled Experiments*, é pago. Se você tiver, me mande o arquivo. Ainda não li nenhuma fonte aberta sobre desenho de experimento e tamanho de amostra.
 - **Estatística básica e inferência** (intervalos de confiança, testes de hipótese): nenhuma fonte lida nesta rodada. Candidatas abertas: OpenIntro Statistics e o MIT 18.05 no OCW.
 - **Livros da bibliografia da USP:** Abu-Mostafa, *Learning from Data* (aulas gratuitas no site do Caltech); Hastie, Tibshirani e Friedman, *The Elements of Statistical Learning* (gratuito no site dos autores). Não abri nenhum dos dois.
