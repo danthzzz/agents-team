@@ -27,7 +27,7 @@ Vi só no resumo de busca ou numa lista. Não abri a fonte.
 ## Não lido
 
 São fontes importantes que não consegui acessar ou ler.
-- **ISTQB Certified Tester Foundation Level (CTFL) v4.0, syllabus:** o site istqb.org está bloqueado nesta sessão. O syllabus é gratuito; para liberar, autorize o site. Há tradução oficial no Brasil pelo BSTQB.
+- **ISTQB Certified Tester Foundation Level (CTFL) v4.0, syllabus:** o site istqb.org está bloqueado nesta sessão. O syllabus é gratuito; para liberar, autorize o site.
 - **SWEBOK V4, cap. 5 Software Testing:** sei o título pela página oficial (ver a formação do Stark), mas não abri o PDF.
 - **Normas:** ISO/IEC/IEEE 29119 (teste de software). É paga.
 - **Livros pagos:** Aniche, *Effective Software Testing* (bibliografia da USP MAC0332); Crispin e Gregory, *Agile Testing*; Beck, *Test-Driven Development: By Example*. Se você tiver, me mande o arquivo.
