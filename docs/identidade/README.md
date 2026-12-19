@@ -49,7 +49,7 @@ Aprovada pelo Danthzz em 18/12/2026. Cada agente é um brinquedo de massinha com
 - **Corpo de brinquedo** (Two Point Hospital): cabeça grande, pernas curtas, braços grossos, mãos de luva, tênis gordinhos e um ponto de brilho.
 - **Luz desenhada** (Monument Valley): lado claro e lado de sombra com corte seco, sombra azul-tinta, mais quente na pele. Não depende da luz da cena.
 - **Impressão de gibi** (Aranhaverso): retícula de pontos na sombra, nariz e linhas do sorriso como traço de tinta e animação em dois (12 poses por segundo).
-- **Silhueta própria** (Animal Crossing, de segunda mão): cada agente se reconhece pela forma.
+- **Silhueta própria** (Animal Crossing, de segunda mão): cada agente se reconhece pela forma. Teste de 19/12/2026 em `img/silhuetas.jpg`: os dez pintados de uma cor só. Danthzz ganhou ombros mais largos e cachos no alto, Stark um topete alto e Lupinha abas maiores e protetores de orelha, porque os três se confundiam.
 
 As fontes lidas estão em `plugins/time-base/skills/edna/formacao.md`.
 
