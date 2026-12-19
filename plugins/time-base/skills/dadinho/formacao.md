@@ -25,6 +25,8 @@ Abri a página ou o arquivo e li a parte indicada.
   - **Parte lida:** validação cruzada k-fold; estratificação por classe (StratifiedKFold); dados com estrutura de grupos; séries temporais, que precisam ser avaliadas em observações "do futuro" (TimeSeriesSplit).
 - **James, Witten, Hastie e Tibshirani, *An Introduction to Statistical Learning* (página oficial)**: https://www.statlearning.com/
   - **Parte lida:** a apresentação: edições com R (1ª em 2013, 2ª em 2021) e com Python (ISLP, 2023), laboratório ao fim de cada capítulo e download gratuito no site dos autores.
+- **James, Witten, Hastie, Tibshirani e Taylor, *An Introduction to Statistical Learning with Applications in Python* (ISLP, 1ª impressão, julho de 2023), PDF gratuito pelo link oficial dos autores**: https://hastie.su.domains/ISLP/ISLP_website.pdf.download.html
+  - **Parte lida:** o sumário dos 13 capítulos (aprendizado estatístico, regressão linear, classificação, reamostragem, seleção de modelos e regularização, modelos não lineares, árvores, SVM, deep learning, sobrevivência, não supervisionado, testes múltiplos); a seção 2.2.2 (o erro de teste esperado se decompõe em variância do modelo, viés ao quadrado e variância do erro irredutível, o que explica a curva em U); as seções 5.1.3 e 5.1.4 (validação cruzada k-fold; a validação simples tende a superestimar o erro; LOOCV tem menos viés e mais variância; na prática se usa k = 5 ou k = 10); e o início da 13.2 (erro tipo I, erro tipo II e poder do teste).
 
 ## De segunda mão
 
@@ -35,8 +37,8 @@ Vi só no resumo de busca ou numa lista. Não abri a fonte.
 ## Não lido
 
 São fontes importantes que não consegui acessar ou ler.
-- **O livro *An Introduction to Statistical Learning* em si:** é gratuito. A página de download em hastie.su.domains já abre, mas manda o PDF para o Google Drive (drive.google.com), que não está liberado nesta sessão. Se preferir, baixe o PDF e me mande o arquivo.
+- **Restante do ISLP** (capítulos de regressão, classificação, árvores, não supervisionado e o resto do cap. 13 sobre FWER e FDR): o PDF está baixado, mas ainda não li.
 - **Experimentos A/B:** Kohavi, Tang e Xu, *Trustworthy Online Controlled Experiments*, é pago. Se você tiver, me mande o arquivo. Ainda não li nenhuma fonte aberta sobre desenho de experimento e tamanho de amostra.
-- **Estatística básica e inferência** (intervalos de confiança, testes de hipótese): nenhuma fonte lida nesta rodada. Candidatas abertas: OpenIntro Statistics e o MIT 18.05 no OCW.
+- **Estatística básica e inferência** (intervalos de confiança, testes de hipótese): só li o início do cap. 13 do ISLP. Candidatas abertas: OpenIntro Statistics e o MIT 18.05 no OCW.
 - **Livros da bibliografia da USP:** Abu-Mostafa, *Learning from Data* (aulas gratuitas no site do Caltech); Hastie, Tibshirani e Friedman, *The Elements of Statistical Learning* (gratuito no site dos autores). Não abri nenhum dos dois.
 - **Visualização de dados:** a skill `dataviz` é a referência de uso; nenhum livro lido.
