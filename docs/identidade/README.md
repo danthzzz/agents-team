@@ -2,7 +2,7 @@
 
 Primeira entrega da Edna, aprovada pelo Danthzz em 18/12/2026. Abra `index.html` no navegador para ver o guia completo.
 
-O conceito junta o caderno quadriculado e o álbum de figurinhas: o escritório é uma maquete de papel e cada agente é uma figurinha com contorno de tinta e uma cor de canetinha.
+O conceito junta o caderno quadriculado e o álbum de figurinhas: o escritório é uma maquete de papel e cada agente é uma figurinha com contorno de tinta e uma cor de canetinha. Do lado de fora, a maquete fica num gramado com árvores, sob um céu azul-claro (#cfe7ef), como na versão do escritório que foi aprovada.
 
 ## Cores de base
 | Nome | Hex | Uso |
