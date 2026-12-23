@@ -5,9 +5,10 @@
       {
         "hooks": [
           {
-            "type": "http",
-            "url": "http://127.0.0.1:4747/evento",
-            "timeout": 2
+            "type": "command",
+            "command": "curl -s -m 2 -H 'Content-Type: application/json' --data-binary @- http://127.0.0.1:4747/evento >/dev/null 2>&1 || true",
+            "async": true,
+            "timeout": 5
           }
         ]
       }
@@ -16,9 +17,10 @@
       {
         "hooks": [
           {
-            "type": "http",
-            "url": "http://127.0.0.1:4747/evento",
-            "timeout": 2
+            "type": "command",
+            "command": "curl -s -m 2 -H 'Content-Type: application/json' --data-binary @- http://127.0.0.1:4747/evento >/dev/null 2>&1 || true",
+            "async": true,
+            "timeout": 5
           }
         ]
       }
@@ -27,9 +29,10 @@
       {
         "hooks": [
           {
-            "type": "http",
-            "url": "http://127.0.0.1:4747/evento",
-            "timeout": 2
+            "type": "command",
+            "command": "curl -s -m 2 -H 'Content-Type: application/json' --data-binary @- http://127.0.0.1:4747/evento >/dev/null 2>&1 || true",
+            "async": true,
+            "timeout": 5
           }
         ]
       }
@@ -38,9 +41,10 @@
       {
         "hooks": [
           {
-            "type": "http",
-            "url": "http://127.0.0.1:4747/evento",
-            "timeout": 2
+            "type": "command",
+            "command": "curl -s -m 2 -H 'Content-Type: application/json' --data-binary @- http://127.0.0.1:4747/evento >/dev/null 2>&1 || true",
+            "async": true,
+            "timeout": 5
           }
         ]
       }
@@ -50,9 +54,10 @@
         "matcher": "Agent|Task",
         "hooks": [
           {
-            "type": "http",
-            "url": "http://127.0.0.1:4747/evento",
-            "timeout": 2
+            "type": "command",
+            "command": "curl -s -m 2 -H 'Content-Type: application/json' --data-binary @- http://127.0.0.1:4747/evento >/dev/null 2>&1 || true",
+            "async": true,
+            "timeout": 5
           }
         ]
       }
@@ -62,9 +67,10 @@
         "matcher": "Agent|Task",
         "hooks": [
           {
-            "type": "http",
-            "url": "http://127.0.0.1:4747/evento",
-            "timeout": 2
+            "type": "command",
+            "command": "curl -s -m 2 -H 'Content-Type: application/json' --data-binary @- http://127.0.0.1:4747/evento >/dev/null 2>&1 || true",
+            "async": true,
+            "timeout": 5
           }
         ]
       }

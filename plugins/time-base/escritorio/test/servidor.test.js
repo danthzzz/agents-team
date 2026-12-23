@@ -63,7 +63,9 @@ test('hooks do plugin apontam para o servidor', () => {
   for (const ev of ['UserPromptSubmit', 'PreToolUse', 'PostToolUse', 'SubagentStop', 'Stop', 'SessionEnd']) {
     assert.ok(h[ev], ev);
     const hk = h[ev][0].hooks[0];
-    assert.equal(hk.type, 'http'); assert.equal(hk.url, `http://127.0.0.1:${PORTA_PADRAO}/evento`); assert.ok(hk.timeout <= 2);
+    assert.equal(hk.type, 'command'); assert.equal(hk.async, true);
+    assert.ok(hk.command.includes(`http://127.0.0.1:${PORTA_PADRAO}/evento`));
+    assert.match(hk.command, /Content-Type: application\/json/); assert.match(hk.command, /\|\| true$/);
   }
   assert.equal(h.PreToolUse[0].matcher, 'Agent|Task'); assert.equal(h.PostToolUse[0].matcher, 'Agent|Task');
 });
