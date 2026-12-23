@@ -20,6 +20,10 @@ canvas{display:block}
 header{position:fixed;top:16px;left:16px;right:16px;max-width:430px;padding:14px 18px 16px;z-index:2}
 h1{font:400 clamp(26px,4vw,36px)/1.02 var(--display);letter-spacing:.01em;margin:0 0 6px}
 header p{margin:0;color:var(--grafite);font-size:15px}
+#selo{display:inline-block;margin:0 0 8px;padding:2px 10px;border:2px solid var(--tinta);border-radius:999px;background:var(--marca);font:700 13px var(--texto);color:var(--tinta)}
+#selo[hidden]{display:none}
+#selo.off{background:var(--papel);color:var(--grafite)}
+#pause[hidden]{display:none}
 header b{color:var(--tinta);background:linear-gradient(transparent 55%,var(--marca) 55%);font-weight:700}
 nav{position:fixed;left:16px;right:16px;bottom:16px;display:flex;flex-wrap:wrap;gap:10px;justify-content:center;z-index:2}
 nav button{font:700 15px var(--texto);min-height:44px;padding:0 16px;border-radius:12px;border:2px solid var(--tinta);background:var(--papel);color:var(--tinta);box-shadow:3px 3px 0 var(--tinta);cursor:pointer;display:flex;align-items:center;gap:8px}
@@ -65,7 +69,8 @@ button:focus-visible{outline:3px solid var(--azul);outline-offset:3px}
 <header class="fig">
   <div class="logo" aria-hidden="true">time base</div>
   <h1>Escritório do time base</h1>
-  <p>Danthzz leva cada demanda pela <b>rota do marca-texto</b> até o Stark, que passa para um agente livre. Quem está em uso trabalha na sua mesa; os livres circulam pelo open space, café e banheiro. Sem demanda para delegar, o Stark também circula.</p>
+  <div id="selo" role="status" hidden>Ao vivo</div>
+  <p id="legenda">Danthzz leva cada demanda pela <b>rota do marca-texto</b> até o Stark, que passa para um agente livre. Quem está em uso trabalha na sua mesa; os livres circulam pelo open space, café e banheiro. Sem demanda para delegar, o Stark também circula.</p>
 </header>
 <div class="hint fig">Arraste para girar, role para aproximar e clique num personagem.</div>
 <div id="names"></div>
@@ -79,7 +84,7 @@ button:focus-visible{outline:3px solid var(--azul);outline-offset:3px}
   <h3>Já fez</h3>
   <ul id="c-done"></ul>
   <button id="c-toggle" class="tog" type="button"></button>
-  <p class="note">Atividades de exemplo, geradas pela simulação.</p>
+  <p class="note" id="c-note">Atividades de exemplo, geradas pela simulação.</p>
 </aside>
 <nav id="nav">
   <button id="v-geral" aria-pressed="true">Visão geral</button>
@@ -906,7 +911,7 @@ const DELEGA = 7; // segundos atualizando o quadro depois de passar a demanda
 function starkCall() {
   if (STARK.state === 'work') return;
   STARK.state = 'work'; STARK.task = 'Voltando à mesa para receber uma demanda'; STARK.spot = null;
-  goTo(STARK, 'seat_stark', () => { sitDown(STARK); if (DAN.state === 'going' || DAN.state === 'deliver') STARK.task = 'Esperando a demanda do Danthzz'; });
+  goTo(STARK, 'seat_stark', () => { sitDown(STARK); if (!VIVO && (DAN.state === 'going' || DAN.state === 'deliver')) STARK.task = 'Esperando a demanda do Danthzz'; });
 }
 function starkFree() {
   if (STARK.task) { STARK.done.unshift(STARK.task.replace('Passando', 'Passou')); STARK.done = STARK.done.slice(0, 6); }
@@ -923,7 +928,7 @@ AG.forEach(a => {
 });
 
 // ciclo do Danthzz: recepção → rota → Stark → passa a demanda → volta
-let paused = false;
+let paused = false, VIVO = false;
 function danCycle() {
   const free = AG.filter(a => a.state === 'free' && a !== STARK && a !== DAN);
   if (!free.length) { DAN.wait = 5; return; }
@@ -972,17 +977,75 @@ function simUpdate(dt, t) {
     if (paused || walking || a.path.length || a.after) return;
     // decisões
     if (a === DAN) {
-      if (a.state === 'deliver') { if (starkAtDesk()) a.wait -= dt; if (a.wait <= 0 && a.after2) { const f = a.after2; a.after2 = null; f(); } }
-      else if (a.state === 'home') { a.wait -= dt; if (a.wait <= 0) danCycle(); }
+      if (a.state === 'deliver') { if (starkAtDesk() || (VIVO && STARK.state === 'free')) a.wait -= dt; if (a.wait <= 0 && a.after2) { const f = a.after2; a.after2 = null; f(); } }
+      else if (a.state === 'home' && !VIVO) { a.wait -= dt; if (a.wait <= 0) danCycle(); }
     } else if (a === STARK) {
       if (a.state === 'free') { a.wait -= dt; if (a.wait <= 0) wander(a); }
-      else if (a.sit && t > (a.until || 0) && DAN.state !== 'going' && DAN.state !== 'deliver') starkFree();
+      else if (!VIVO && a.sit && t > (a.until || 0) && DAN.state !== 'going' && DAN.state !== 'deliver') starkFree();
     } else {
       if (a.state === 'free') { a.wait -= dt; if (a.wait <= 0) wander(a); }
-      else if (a.state === 'work' && a.sit && t > a.until) setFree(a);
+      else if (!VIVO && a.state === 'work' && a.sit && t > a.until) setFree(a);
     }
   });
 }
+
+// ---------- Ao vivo: eventos reais do Claude Code (servidor escritorio.js) ----------
+let demandasVistas = null;
+const comProjeto = (t, p) => p ? `${t} · ${p}` : t;
+function entraVivo() {
+  VIVO = true; paused = false;
+  $('pause').hidden = true;
+  $('selo').hidden = false;
+  $('legenda').innerHTML = 'Cada mensagem sua no Claude Code chega ao Stark pela <b>rota do marca-texto</b>. Quem o Stark chama vai para a mesa e volta a circular quando termina.';
+  $('c-note').textContent = 'Atividades reais, enviadas pelo Claude Code deste computador.';
+  const usados = new Set();
+  AG.forEach(a => {
+    a.path = []; a.after = null; a.after2 = null; standUp(a);
+    a.task = null; a.done = []; a.state = 'free'; a.wait = 2 + Math.random()*8;
+    if (a === DAN) { a.state = 'home'; place(a, 'rh'); a.ry = 0; a.spot = null; return; }
+    a.spot = spotIds.find(s => !usados.has(s) && Math.random() < .5) || spotIds.find(s => !usados.has(s));
+    usados.add(a.spot); place(a, a.spot); a.ry = Math.random()*6;
+  });
+}
+function danLeva(texto) {
+  if (DAN.state !== 'home') { DAN.task = `Levando "${texto}" ao Stark`; return; }
+  DAN.state = 'going'; DAN.task = `Levando "${texto}" ao Stark`;
+  goTo(DAN, 'deliver', () => {
+    DAN.state = 'deliver'; DAN.ry = Math.PI/2; DAN.wait = 2.2;
+    DAN.after2 = () => {
+      DAN.done.unshift(DAN.task.replace('Levando', 'Levou')); DAN.done = DAN.done.slice(0, 6);
+      DAN.task = 'Voltando para a recepção'; DAN.state = 'back';
+      goTo(DAN, 'rh', () => { DAN.state = 'home'; DAN.task = null; DAN.ry = 0; });
+    };
+  });
+}
+function aplicaFoto(f) {
+  if (!VIVO) entraVivo();
+  for (const [id, g] of Object.entries(f.agentes || {})) {
+    const a = byId(id); if (!a) continue;
+    const txt = g.tarefa ? comProjeto(g.tarefa, g.projeto) : null;
+    if (a === STARK) {
+      if (g.estado === 'uso') { if (STARK.state !== 'work') starkCall(); STARK.task = txt; }
+      else if (STARK.state === 'work') starkFree();
+    } else if (g.estado === 'uso') { if (a.state !== 'work') setWork(a, txt); else a.task = txt; }
+    else if (a.state === 'work') setFree(a);
+    a.done = [...(g.feito || [])];
+  }
+  if (demandasVistas !== null && f.demandas > demandasVistas && f.ultimaDemanda) danLeva(comProjeto(f.ultimaDemanda.texto, f.ultimaDemanda.projeto));
+  demandasVistas = f.demandas;
+  fill();
+}
+function conecta() {
+  if (!/^https?:$/.test(location.protocol) || new URLSearchParams(location.search).has('demo') || !window.EventSource) return;
+  const es = new EventSource('eventos');
+  es.onmessage = e => { let f; try { f = JSON.parse(e.data); } catch { return; } $('selo').textContent = 'Ao vivo'; $('selo').classList.remove('off'); aplicaFoto(f); };
+  es.onerror = () => {
+    if (!VIVO) { es.close(); return; } // sem servidor: segue a simulação
+    $('selo').textContent = 'Desconectado: abra o escritorio.js de novo'; $('selo').classList.add('off');
+  };
+}
+window.__escritorio = () => AG.map(a => ({id:a.id, estado:a.state, tarefa:a.task, sentado:a.sit && !a.path.length, feito:[...a.done]}));
+Object.defineProperty(window, '__vivo', {get: () => VIVO});
 
 // ---------- rótulos dos personagens e cartão ----------
 const nameBox = document.getElementById('names');
@@ -1015,7 +1078,7 @@ function fill() {
   const ul = $('c-done'); ul.innerHTML = '';
   (a.done.length ? a.done.slice(0, 4) : ['Nada ainda']).forEach(t => { const li = document.createElement('li'); li.textContent = t; ul.append(li); });
   const btn = $('c-toggle');
-  btn.hidden = a === STARK || a === DAN;
+  btn.hidden = VIVO || a === STARK || a === DAN;
   btn.textContent = a.state === 'work' ? 'Liberar' : 'Colocar em uso';
 }
 function select(i) {
@@ -1098,6 +1161,7 @@ function frame(now) {
   rooms.forEach(r => { tmp.copy(r.v).project(camera); const vis = tmp.z < 1; r.el.style.display = vis ? '' : 'none'; r.el.style.transform = `translate(${(tmp.x*.5 + .5)*w}px,${(-tmp.y*.5 + .5)*h}px) translate(-50%,-50%)`; });
   requestAnimationFrame(frame);
 }
+conecta();
 const hot = window.claude?.hot;
 hot?.snapshot?.(() => ({view: current}));
 const start = d => { go(d?.view && views[d.view] ? d.view : 'v-geral', true); document.getElementById('load').remove(); requestAnimationFrame(frame); };
