@@ -73,6 +73,14 @@ function aplicar(e, ev) {
   e.seq++;
   switch (ev.hook_event_name) {
     case 'UserPromptSubmit': {
+      // Avisos internos do Claude Code (ex.: <task-notification> de agente em segundo plano)
+      // chegam como mensagem, mas não são demanda do usuário: o Stark só volta a trabalhar.
+      if (/^\s*<[a-z][\w-]*>/i.test(String(ev.prompt ?? ''))) {
+        const ant = e.sessoes[sid];
+        e.sessoes[sid] = { ocupada: true, tarefa: ant?.tarefa ? corta(`Retomando: ${ant.tarefa.replace(/^Retomando: /, "")}`) : 'Recebendo o resultado de um agente', projeto, desde: e.seq };
+        recalculaStark(e);
+        return true;
+      }
       const tarefa = corta(ev.prompt) || 'Nova demanda';
       e.sessoes[sid] = { ocupada: true, tarefa, projeto, desde: e.seq };
       e.demandas++;

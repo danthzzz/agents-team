@@ -114,3 +114,28 @@ test('evento sem formato esperado não quebra', () => {
   assert.equal(aplicar(e, {}), false);
   assert.equal(aplicar(e, { hook_event_name: 'PreToolUse', tool_name: 'Agent' }), false);
 });
+
+test('sequência real de agente em segundo plano, com aviso interno do Claude Code', () => {
+  // ordem e campos capturados do Claude Code (textos encurtados)
+  const s = { session_id: 'r', cwd: '/c/app' };
+  const seq = [
+    { ...s, hook_event_name: 'UserPromptSubmit', prompt: 'Chame a Friday em segundo plano' },
+    { ...s, hook_event_name: 'PreToolUse', tool_name: 'Agent', tool_use_id: 'toolu_1', tool_input: { subagent_type: 'time-base:friday', description: 'Frase de boas-vindas', run_in_background: true } },
+    { ...s, hook_event_name: 'PostToolUse', tool_name: 'Agent', tool_use_id: 'toolu_1', tool_response: { status: 'async_launched', agentId: 'a90d' } },
+    { ...s, hook_event_name: 'Stop' },
+    { ...s, hook_event_name: 'SubagentStop', agent_id: 'a90d', agent_type: 'time-base:friday' },
+    { ...s, hook_event_name: 'UserPromptSubmit', prompt: '<task-notification>\n<task-id>a90d</task-id>\n<status>completed</status>' },
+  ];
+  const e = novoEstado();
+  seq.slice(0, 4).forEach(ev => aplicar(e, ev));
+  assert.equal(foto(e).agentes.friday.estado, 'uso');
+  aplicar(e, seq[4]);
+  assert.equal(foto(e).agentes.friday.estado, 'livre');
+  aplicar(e, seq[5]);
+  const f = foto(e);
+  assert.equal(f.demandas, 1, 'aviso interno não é demanda do usuário');
+  assert.equal(f.agentes.stark.estado, 'uso');
+  assert.doesNotMatch(f.agentes.stark.tarefa, /</);
+  aplicar(e, { ...s, hook_event_name: 'Stop' });
+  assert.equal(foto(e).agentes.stark.estado, 'livre');
+});
