@@ -48,7 +48,8 @@ O Stark troca o modelo a cada tarefa conforme a demanda: `haiku` para tarefas me
 
 ## Escritório e identidade visual
 
-- [`docs/escritorio/`](docs/escritorio/): escritório 3D interativo do time.
+- **Escritório ao vivo:** digite `/time-base:escritorio` no Claude Code e abra http://localhost:4747 para ver o time trabalhando de verdade. Precisa do Node.js 18+. Detalhes em [`plugins/time-base/escritorio/`](plugins/time-base/escritorio/README.md).
+- [`docs/escritorio/`](docs/escritorio/): o mesmo escritório com uma simulação de exemplo.
 - [`docs/identidade/`](docs/identidade/): identidade visual do time.
 
 ## CLAUDE.md modelo
