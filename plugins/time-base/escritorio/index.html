@@ -1,0 +1,1108 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Escritório do time base</title>
+<meta name="claude:search" content="Escritório 3D interativo do time base como maquete num gramado com árvores, sob um céu azul-claro: personagens-figurinha com contorno de tinta azul-escura, cores de canetinha por agente e tipografia Lilita One e Atkinson Hyperlegible. Os agentes andam, sentam e trabalham. Uma rota amarela de marca-texto liga a recepção à mesa do orquestrador; agentes em uso ficam na sala de trabalho e os livres circulam pelo open space, café e banheiro. Clicar num personagem mostra o que ele fez e está fazendo. Lembra um jogo de simulação de escritório. Os personagens são brinquedos de massinha com acabamento de vinil: luz desenhada com sombra azul-tinta, retícula de gibi, contorno de tinta e animação em dois, inspirados em Two Point Hospital, Monument Valley, Animal Crossing e Aranhaverso.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Lilita+One&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--tinta:#141A3D;--papel:#FFFFFF;--fundo:#F4F7FF;--grade:#D3DDF3;--azul:#1E3BB3;--grafite:#555E75;--marca:#FFE14A;--ag:#141A3D;--raio:14px;--sombra:4px 4px 0 #141A3D;--display:"Lilita One",system-ui,sans-serif;--texto:"Atkinson Hyperlegible",system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{background:var(--fundo);color:var(--tinta);font:16px/1.5 var(--texto);overflow:hidden}
+#stage{position:fixed;inset:0}
+canvas{display:block}
+.fig{background:var(--papel);border:2px solid var(--tinta);border-radius:var(--raio);box-shadow:var(--sombra)}
+.logo{display:inline-block;font:400 17px/1 var(--display);letter-spacing:.02em;color:var(--tinta);background:linear-gradient(176deg,transparent 18%,var(--marca) 18%,var(--marca) 82%,transparent 82%);padding:3px 8px 4px;margin:0 0 8px -4px;transform:rotate(-2deg)}
+header{position:fixed;top:16px;left:16px;right:16px;max-width:430px;padding:14px 18px 16px;z-index:2}
+h1{font:400 clamp(26px,4vw,36px)/1.02 var(--display);letter-spacing:.01em;margin:0 0 6px}
+header p{margin:0;color:var(--grafite);font-size:15px}
+header b{color:var(--tinta);background:linear-gradient(transparent 55%,var(--marca) 55%);font-weight:700}
+nav{position:fixed;left:16px;right:16px;bottom:16px;display:flex;flex-wrap:wrap;gap:10px;justify-content:center;z-index:2}
+nav button{font:700 15px var(--texto);min-height:44px;padding:0 16px;border-radius:12px;border:2px solid var(--tinta);background:var(--papel);color:var(--tinta);box-shadow:3px 3px 0 var(--tinta);cursor:pointer;display:flex;align-items:center;gap:8px}
+nav button i{width:14px;height:14px;border-radius:50%;border:2px solid var(--tinta);display:inline-block}
+nav button:hover{background:#FFF7CC}
+nav button:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--tinta)}
+nav button[aria-pressed=true]{background:var(--marca)}
+button:focus-visible{outline:3px solid var(--azul);outline-offset:3px}
+#load{position:fixed;inset:0;display:grid;place-items:center;font:400 22px var(--display);color:var(--tinta)}
+#card{position:fixed;right:16px;top:16px;width:min(340px,calc(100% - 32px));max-height:calc(100% - 150px);overflow:auto;padding:14px 18px 16px;border-top:12px solid var(--ag);display:none;z-index:3}
+#card.on{display:block;transform:rotate(.6deg);animation:colar .34s cubic-bezier(.2,1.4,.4,1) both}
+@keyframes colar{from{transform:translateY(-16px) rotate(-5deg) scale(1.06);opacity:0}to{transform:rotate(.6deg);opacity:1}}
+@media (prefers-reduced-motion:reduce){#card.on{animation:none}}
+#card h2{font:400 30px/1.05 var(--display);letter-spacing:.01em;margin:0;padding-right:48px}
+#card .role{font-weight:700;margin:2px 0 8px;color:var(--tinta)}
+#card h3{font:700 14px var(--texto);color:var(--grafite);margin:12px 0 2px}
+#card p{margin:0}
+#card ul{margin:0;padding-left:18px}
+#card li{margin:3px 0}
+#close{position:absolute;top:8px;right:8px;width:44px;height:44px;border:2px solid var(--tinta);border-radius:50%;background:var(--papel);font:700 22px/1 var(--texto);color:var(--tinta);cursor:pointer}
+#close:hover{background:var(--marca)}
+@media (prefers-reduced-motion:reduce){nav button:active{transform:none}}
+#card{top:56px}
+#card .st{display:inline-block;font-weight:700;font-size:14px;background:#EEF2FB;border:2px solid var(--tinta);padding:1px 10px;border-radius:999px}
+#card .note{margin-top:10px;font-size:13px;color:var(--grafite)}
+.tog{margin-top:12px;min-height:44px;padding:0 16px;border:2px solid var(--tinta);border-radius:12px;background:var(--azul);color:var(--papel);font:700 15px var(--texto);box-shadow:3px 3px 0 var(--tinta);cursor:pointer}
+.tog[hidden]{display:none}
+.lbl{position:fixed;left:0;top:0;pointer-events:none;transform:translate(-50%,-50%);text-align:center;white-space:nowrap;will-change:transform}
+.lbl span{display:block;font:400 16px/1.1 var(--display);letter-spacing:.02em;background:var(--tinta);color:var(--papel);padding:5px 11px;border-radius:8px}
+.lbl small{display:inline-block;margin-top:4px;font:700 13px var(--texto);color:var(--tinta);background:var(--papel);border:2px solid var(--tinta);padding:1px 8px;border-radius:8px}
+.hint{position:fixed;right:16px;top:16px;font-size:13px;color:var(--tinta);padding:5px 10px;border-radius:10px;box-shadow:2px 2px 0 var(--tinta);z-index:2}
+.who{position:fixed;left:0;top:0;display:flex;align-items:center;gap:5px;font:700 13px var(--texto);color:var(--tinta);background:var(--papel);border:2px solid var(--tinta);border-radius:999px;padding:2px 9px 2px 4px;cursor:pointer;white-space:nowrap;will-change:transform;z-index:1}
+.who i{width:13px;height:13px;border-radius:50%;border:2px solid var(--tinta)}
+.who.busy{background:var(--tinta);color:var(--papel)}
+.who.busy i{border-color:var(--papel)}
+.who[aria-pressed=true]{outline:3px solid var(--azul);outline-offset:2px}
+@media(max-width:760px){.hint{display:none}.lbl small{display:none}header{display:none}nav{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;left:0;right:0;padding:0 16px 6px}nav button{flex:none}#card{top:auto;bottom:84px;max-height:calc(100% - 110px)}}
+</style>
+</head>
+<body>
+<div id="stage"></div>
+<div id="load">Montando a maquete…</div>
+<header class="fig">
+  <div class="logo" aria-hidden="true">time base</div>
+  <h1>Escritório do time base</h1>
+  <p>Danthzz leva cada demanda pela <b>rota do marca-texto</b> até o Stark, que passa para um agente livre. Quem está em uso trabalha na sua mesa; os livres circulam pelo open space, café e banheiro. Sem demanda para delegar, o Stark também circula.</p>
+</header>
+<div class="hint fig">Arraste para girar, role para aproximar e clique num personagem.</div>
+<div id="names"></div>
+<aside id="card" class="fig" aria-live="polite">
+  <button id="close" aria-label="Fechar">×</button>
+  <h2 id="c-name"></h2>
+  <div class="role" id="c-role"></div>
+  <div class="st" id="c-status"></div>
+  <h3>Fazendo agora</h3>
+  <p id="c-now"></p>
+  <h3>Já fez</h3>
+  <ul id="c-done"></ul>
+  <button id="c-toggle" class="tog" type="button"></button>
+  <p class="note">Atividades de exemplo, geradas pela simulação.</p>
+</aside>
+<nav id="nav">
+  <button id="v-geral" aria-pressed="true">Visão geral</button>
+  <button id="v-rec" aria-pressed="false">Recepção</button>
+  <button id="v-trab" aria-pressed="false">Sala de trabalho</button>
+  <button id="v-open" aria-pressed="false">Open space</button>
+  <button id="v-cafe" aria-pressed="false">Café</button>
+  <button id="v-wc" aria-pressed="false">Banheiro</button>
+  <button id="pause" aria-pressed="false">Pausar simulação</button>
+</nav>
+<div id="labels"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+{
+const T = THREE;
+const stage = document.getElementById('stage');
+const renderer = new T.WebGLRenderer({antialias:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = T.PCFSoftShadowMap;
+renderer.outputEncoding = T.sRGBEncoding;
+renderer.toneMapping = T.ACESFilmicToneMapping;
+renderer.toneMappingExposure = .95;
+stage.appendChild(renderer.domElement);
+
+const scene = new T.Scene();
+scene.background = new T.Color('#cfe7ef'); // céu
+scene.fog = new T.Fog('#cfe7ef', 45, 90);
+
+const camera = new T.PerspectiveCamera(38, 1, 0.1, 300);
+camera.position.set(8.8, 28.7, 19.2);
+const controls = new T.OrbitControls(camera, renderer.domElement);
+controls.target.set(0, 0, 0);
+controls.enableDamping = true;
+controls.maxPolarAngle = 1.25;
+controls.minDistance = 7;
+controls.maxDistance = 60;
+
+// Luz
+scene.add(new T.HemisphereLight('#ffffff', '#c9d3ee', 0.65));
+const sun = new T.DirectionalLight('#fffaf0', 1.25);
+sun.position.set(18, 30, 12);
+sun.castShadow = true;
+sun.shadow.mapSize.set(2048, 2048);
+Object.assign(sun.shadow.camera, {left:-19, right:19, top:19, bottom:-19, near:1, far:80});
+sun.shadow.bias = -0.0004;
+scene.add(sun);
+
+// Utilidades
+const mats = {};
+const GRAD = (() => { const d = new Uint8Array([135, 135, 135, 255, 205, 205, 205, 255, 255, 255, 255, 255]); const t = new T.DataTexture(d, 3, 1, T.RGBAFormat); t.minFilter = t.magFilter = T.NearestFilter; t.needsUpdate = true; return t; })();
+const lin = c => new T.Color(c).convertSRGBToLinear();
+const toon = o => { const {roughness, metalness, flatShading, color, emissive, ...rest} = o; const m = new T.MeshToonMaterial({gradientMap:GRAD, ...rest}); if (color) m.color.copy(lin(color)); if (emissive) m.emissive.copy(lin(emissive)); return m; };
+const M = (c, o={}) => { const k = c + JSON.stringify(o); return mats[k] || (mats[k] = toon({color:c, ...o})); };
+// contorno de tinta: casca invertida um pouco maior que a peça (o mesmo traço dos personagens)
+const INK = new T.MeshBasicMaterial({color:'#141A3D', side:T.BackSide}), bb = new T.Vector3();
+function ink(m, t=.022) {
+  if (m.material.transparent) return;
+  const g = m.geometry; g.computeBoundingBox(); g.boundingBox.getSize(bb);
+  if (Math.max(bb.x, bb.y, bb.z) < .12) return;
+  const h = new T.Mesh(g, INK); h.scale.set(1 + 2*t/Math.max(bb.x, .03), 1 + 2*t/Math.max(bb.y, .03), 1 + 2*t/Math.max(bb.z, .03)); h.raycast = () => {}; m.add(h);
+}
+const add = (mesh, x, y, z, parent=scene) => { mesh.position.set(x, y, z); mesh.castShadow = mesh.receiveShadow = true; parent.add(mesh); ink(mesh); return mesh; };
+const box = (w, h, d, c, x, y, z, o, p) => add(new T.Mesh(new T.BoxGeometry(w, h, d), o && o.isMaterial ? o : M(c, o)), x, y, z, p);
+const cyl = (rt, rb, h, c, x, y, z, o, p, seg=20) => add(new T.Mesh(new T.CylinderGeometry(rt, rb, h, seg), M(c, o)), x, y, z, p);
+const sph = (r, c, x, y, z, o, p) => add(new T.Mesh(new T.IcosahedronGeometry(r, 1), M(c, {flatShading:true, ...o})), x, y, z, p);
+const grp = (x=0, z=0, ry=0) => { const g = new T.Group(); g.position.set(x, 0, z); g.rotation.y = ry; scene.add(g); return g; };
+
+const redraws = [];
+document.fonts && Promise.all(['400 40px "Lilita One"', '700 20px "Atkinson Hyperlegible"'].map(f => document.fonts.load(f))).then(() => redraws.forEach(f => f())).catch(() => {});
+function canvasTex(w, h, draw, rep) {
+  const c = document.createElement('canvas'); c.width = w; c.height = h;
+  draw(c.getContext('2d'), w, h);
+  const t = new T.CanvasTexture(c); t.encoding = T.sRGBEncoding; t.anisotropy = 8;
+  redraws.push(() => { draw(c.getContext('2d'), w, h); t.needsUpdate = true; });
+  if (rep) { t.wrapS = t.wrapT = T.RepeatWrapping; t.repeat.set(rep[0], rep[1]); }
+  return t;
+}
+const tiles = (a, b, n, grout) => canvasTex(256, 256, (g, w) => {
+  const s = w / n;
+  for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) { g.fillStyle = (i + j) % 2 ? a : b; g.fillRect(i*s, j*s, s, s); }
+  g.strokeStyle = grout; g.lineWidth = 2;
+  for (let i = 0; i <= n; i++) { g.beginPath(); g.moveTo(i*s, 0); g.lineTo(i*s, w); g.moveTo(0, i*s); g.lineTo(w, i*s); g.stroke(); }
+});
+const wood = (base, line) => canvasTex(512, 512, (g, w) => {
+  g.fillStyle = base; g.fillRect(0, 0, w, w);
+  const rows = 8, rh = w / rows;
+  for (let r = 0; r < rows; r++) {
+    const off = (r % 3) * 120;
+    for (let x = -off; x < w; x += 300) { g.fillStyle = `hsla(32,45%,${50 + ((r*7 + x) % 9)}%,.12)`; g.fillRect(x, r*rh, 300, rh); g.fillStyle = line; g.fillRect(x, r*rh, 2, rh); }
+    g.fillStyle = line; g.fillRect(0, r*rh, w, 2);
+  }
+});
+const floorPlane = (w, d, x, z, mat, y=0.01) => { const m = new T.Mesh(new T.PlaneGeometry(w, d), mat); m.rotation.x = -Math.PI/2; m.position.set(x, y, z); m.receiveShadow = true; scene.add(m); return m; };
+const texMat = (t, rx, ry, o={}) => { t.repeat.set(rx, ry); t.wrapS = t.wrapT = T.RepeatWrapping; return toon({map:t, ...o}); };
+
+// Cores
+// paleta do cenário: papel, kraft, tinta e canetinhas (ver Identidade do time base)
+const C = {wall:'#FFFFFF', wallIn:'#EEF2FB', trim:'#141A3D', glass:'#CFE0FF', wood:'#C99A62', woodDark:'#8A5A33', steel:'#A3ACC2', dark:'#2A3050', red:'#E63B2E', teal:'#1E3BB3', mustard:'#FFC21A', plant:'#3FAE5A', plant2:'#23894A', pot:'#D9774A', white:'#FFFFFF'};
+const glassMat = new T.MeshStandardMaterial({color:C.glass, transparent:true, opacity:.22, roughness:.05, metalness:.1, depthWrite:false});
+const winMat = new T.MeshStandardMaterial({color:'#9fd3e6', emissive:'#bfe8f5', emissiveIntensity:.35, transparent:true, opacity:.55, roughness:.1});
+
+// ---------- Pisos ----------
+// Planta linear: entrada a oeste → recepção (Danthzz) → corredor → Stark → time
+// lado de fora: gramado em volta do prédio, sob o céu (como na versão aprovada)
+floorPlane(34, 24, 0, 0, M('#8fbf78'), -0.02); // gramado
+box(24.4, 0.2, 14.4, '#E4DCCB', 0, -0.1, 0); // base de papelão
+floorPlane(24, 14, 0, 0, texMat(tiles('#F3F5FB', '#EBEFF8', 4, '#D9E0EF'), 6, 3.5), 0.005); // piso
+floorPlane(5, 14, -9.5, 0, texMat(wood('#E3C79F', '#B99063'), 1.2, 3)); // recepção (kraft)
+floorPlane(8, 14, 8, 0, texMat(wood('#D6AF7C', '#A97C4B'), 2, 3)); // sala de trabalho (kraft)
+floorPlane(7, 5.8, -3.5, 4.1, texMat(tiles('#FFFFFF', '#FFE14A', 2, '#E9D98A'), 7, 5.8)); // café
+floorPlane(4, 5.8, 2, 4.1, texMat(tiles('#E8EEFC', '#D6E1FA', 4, '#BFCDEE'), 4, 5.8)); // banheiro
+
+// ---------- Paredes ----------
+const H = 2.7;
+function wallX(x1, x2, z, h=H, c=C.wall, t=.2) { box(Math.abs(x2-x1), h, t, c, (x1+x2)/2, h/2, z); }
+function wallZ(z1, z2, x, h=H, c=C.wall, t=.2) { box(t, h, Math.abs(z2-z1), c, x, h/2, (z1+z2)/2); }
+// parede externa com janelas (ao longo de X)
+function windowWallX(x1, x2, z) {
+  wallX(x1, x2, z, .9); box(x2-x1, .45, .2, C.wall, (x1+x2)/2, H-.225, z);
+  for (let x = x1; x <= x2 + .01; x += 2.5) box(.25, H, .24, C.wall, Math.min(x, x2), H/2, z);
+  box(x2-x1, 1.35, .06, C.glass, (x1+x2)/2, .9 + .675, z, winMat);
+}
+function windowWallZ(z1, z2, x) {
+  wallZ(z1, z2, x, .9); box(.2, .45, z2-z1, C.wall, x, H-.225, (z1+z2)/2);
+  for (let z = z1; z <= z2 + .01; z += 2.5) box(.24, H, .25, C.wall, x, H/2, Math.min(z, z2));
+  box(.06, 1.35, z2-z1, C.glass, x, .9 + .675, (z1+z2)/2, winMat);
+}
+// divisória de vidro
+function glassX(x1, x2, z) {
+  box(x2-x1, 2.5, .05, C.glass, (x1+x2)/2, 1.25, z, glassMat);
+  box(x2-x1, .08, .1, C.trim, (x1+x2)/2, 2.5, z); box(x2-x1, .08, .1, C.trim, (x1+x2)/2, .04, z);
+  for (let x = x1; x <= x2 + .01; x += 2) box(.07, 2.5, .1, C.trim, Math.min(x, x2), 1.25, z);
+}
+function glassZ(z1, z2, x) {
+  box(.05, 2.5, z2-z1, C.glass, x, 1.25, (z1+z2)/2, glassMat);
+  box(.1, .08, z2-z1, C.trim, x, 2.5, (z1+z2)/2); box(.1, .08, z2-z1, C.trim, x, .04, (z1+z2)/2);
+  for (let z = z1; z <= z2 + .01; z += 2) box(.1, 2.5, .07, C.trim, x, 1.25, Math.min(z, z2));
+}
+// externas norte e oeste (fundo), com janelas; porta de entrada a oeste, no eixo da rota
+windowWallX(-12, 12, -7);
+windowWallZ(-7, -1.1, -12); windowWallZ(1.1, 7, -12);
+box(.2, .45, 2.2, C.wall, -12, H-.225, 0);
+// externas sul e leste (frente): rodapé baixo, cortadas para a câmera
+wallX(-12, 12, 7, .35); wallZ(-7, 7, 12, .35);
+// sala de trabalho: vidro para o open space, porta no fim do corredor, parede cheia junto ao banheiro
+glassZ(-7, -1.1, 4); wallZ(1.1, 7, 4, 1.05, '#e4eef1');
+box(.2, .45, 2.2, C.trim, 4, 2.47, 0);
+// café: parede cheia com a recepção, mureta para o corredor
+wallZ(1.2, 7, -7, H, C.wallIn);
+wallX(-7, -2.2, 1.2, 1.05, C.wallIn);
+for (let x = -6.3; x < -2.6; x += 1.3) { box(1, .3, .4, C.pot, x, 1.2, 1.2); sph(.28, C.plant, x - .2, 1.45, 1.2); sph(.24, C.plant2, x + .2, 1.43, 1.2); }
+// banheiro: paredes com o café e com o corredor, porta para o corredor
+wallZ(1.2, 7, 0, H, '#e4eef1');
+wallX(0, .4, 1.2, 1.05, '#e4eef1'); wallX(1.6, 4, 1.2, 1.05, '#e4eef1');
+
+// ---------- Placas ----------
+function sign(text, sub, bg, fg, w, h, x, y, z, ry=0) {
+  const t = canvasTex(512, Math.round(512*h/w), (g, cw, ch) => {
+    g.fillStyle = '#141A3D'; g.fillRect(0, 0, cw, ch); g.fillStyle = bg; g.fillRect(6, 6, cw - 12, ch - 12);
+    g.fillStyle = fg; g.textAlign = 'center'; g.textBaseline = 'middle';
+    g.font = `400 ${Math.round(ch*.42)}px "Lilita One", sans-serif`; g.fillText(text, cw/2, sub ? ch*.4 : ch/2);
+    if (sub) { g.font = `700 ${Math.round(ch*.18)}px "Atkinson Hyperlegible", sans-serif`; g.fillText(sub, cw/2, ch*.76); }
+  });
+  const m = new T.Mesh(new T.PlaneGeometry(w, h), new T.MeshStandardMaterial({map:t, roughness:.6}));
+  m.position.set(x, y, z); m.rotation.y = ry; scene.add(m); return m;
+}
+
+// ---------- Mobília ----------
+function plant(x, z, s=1) {
+  cyl(.28*s, .22*s, .5*s, C.pot, x, .25*s, z);
+  sph(.45*s, C.plant, x, .85*s, z); sph(.35*s, C.plant2, x + .2*s, 1.15*s, z - .1*s); sph(.3*s, '#5fae55', x - .2*s, 1.2*s, z + .1*s);
+}
+function tallPlant(x, z) {
+  cyl(.3, .25, .55, '#e9e1d4', x, .275, z);
+  cyl(.04, .04, 1.4, C.woodDark, x, 1.2, z);
+  for (let i = 0; i < 5; i++) { const a = i * 1.3; sph(.32, i % 2 ? C.plant : C.plant2, x + Math.cos(a)*.3, 1.4 + i*.22, z + Math.sin(a)*.3); }
+}
+function officeChair(x, z, ry, c) {
+  const g = grp(x, z, ry);
+  cyl(.3, .3, .04, C.dark, 0, .06, 0, {}, g); cyl(.035, .035, .38, C.steel, 0, .27, 0, {metalness:.6}, g);
+  box(.52, .09, .5, c, 0, .5, 0, {}, g); box(.52, .58, .08, c, 0, .84, .24, {}, g);
+  return g;
+}
+function desk(x, z, ry, screen) {
+  const g = grp(x, z, ry);
+  box(1.7, .06, .85, '#efe6d6', 0, .75, 0, {}, g);
+  for (const sx of [-.8, .8]) box(.06, .72, .75, C.dark, sx, .37, 0, {}, g);
+  box(.7, .42, .04, C.dark, 0, 1.12, -.25, {}, g); // monitor
+  const scr = box(.64, .36, .01, screen, 0, 1.12, -.227, {emissive:screen, emissiveIntensity:.55}, g);
+  box(.06, .22, .06, C.dark, 0, .88, -.27, {}, g); box(.25, .02, .16, C.dark, 0, .79, -.27, {}, g);
+  box(.45, .02, .15, '#d7d2c8', 0, .79, .05, {}, g); // teclado
+  cyl(.05, .05, .1, C.white, .55, .83, .1, {}, g); // caneca
+  return {g, scr};
+}
+function sofa(x, z, ry, c, w=2.2) {
+  const g = grp(x, z, ry);
+  box(w, .42, .9, c, 0, .25, 0, {}, g); box(w, .5, .22, c, 0, .7, .34, {}, g);
+  box(.22, .32, .9, c, -w/2 + .11, .58, 0, {}, g); box(.22, .32, .9, c, w/2 - .11, .58, 0, {}, g);
+  for (let i = 0; i < Math.round(w/1.1); i++) box(w/Math.round(w/1.1) - .1, .1, .62, c, -w/2 + (i + .5)*w/Math.round(w/1.1), .5, -.05, {}, g);
+  return g;
+}
+function stool(x, z, h=.75, c=C.red) { cyl(.2, .2, .06, c, x, h, z); cyl(.025, .025, h, C.dark, x, h/2, z); cyl(.18, .2, .03, C.dark, x, .02, z); }
+function pendant(x, z, y=2.35, c='#fff1cc') { cyl(.008, .008, H+.2-y, C.dark, x, (H+.2+y)/2, z); const s = cyl(.05, .28, .22, C.dark, x, y, z, {}); cyl(.18, .18, .02, c, x, y - .11, z, {emissive:c, emissiveIntensity:1.2}); return s; }
+function bookshelf(x, z, ry, w=2.4) {
+  const g = grp(x, z, ry);
+  box(w, 2, .35, C.woodDark, 0, 1, 0, {}, g);
+  const cols = ['#E63B2E', '#1E3BB3', '#FFC21A', '#3b5b8c', '#f3ede3', '#8a5a9c'];
+  for (let r = 0; r < 4; r++) { box(w - .1, .03, .32, '#9b6c43', 0, .25 + r*.48, .02, {}, g);
+    let bx = -w/2 + .12; let i = r;
+    while (bx < w/2 - .2) { const bw = .07 + ((i*37) % 5)*.02, bh = .28 + ((i*13) % 4)*.03; box(bw, bh, .24, cols[i % cols.length], bx + bw/2, .27 + r*.48 + bh/2, .03, {}, g); bx += bw + .015; i++; } }
+  return g;
+}
+
+// ----- Rota das demandas: da entrada até o Stark -----
+floorPlane(15.6, .9, -4, 0, M('#FFE14A'), .03);
+const chev = new T.Shape(); chev.moveTo(-.18, -.25); chev.lineTo(.12, 0); chev.lineTo(-.18, .25); chev.lineTo(-.06, .25); chev.lineTo(.24, 0); chev.lineTo(-.06, -.25);
+const chevGeo = new T.ShapeGeometry(chev), chevMat = new T.MeshBasicMaterial({color:'#141A3D'});
+const chevs = [];
+for (let x = -11.2; x < 3.6; x += 1.1) { const m = new T.Mesh(chevGeo, chevMat); m.rotation.x = -Math.PI/2; m.position.set(x, .04, 0); scene.add(m); chevs.push(m); }
+
+// ----- Recepção (Danthzz) -----
+const rec = grp(-9.5, -3.4, 0);
+box(2.8, 1.05, .7, '#f3ede3', 0, .53, 0, {}, rec); box(3, .06, .85, '#d6b48a', 0, 1.08, -.05, {}, rec);
+box(2.8, .12, .02, C.red, 0, .85, .36, {}, rec);
+box(.55, .35, .04, C.dark, -.6, 1.3, -.2, {}, rec); box(.5, .3, .01, '#ffd36b', -.6, 1.3, -.178, {emissive:'#ffd36b', emissiveIntensity:.5}, rec);
+for (let i = 0; i < 3; i++) box(.3, .02, .22, ['#fff', '#ffe08a', '#bfe6ef'][i], .4 + i*.05, 1.12 + i*.02, .05, {}, rec); // pilha de demandas
+officeChair(-9.5, -4.25, 0, C.red);
+sign('Danthzz', 'recepção e demandas', '#FFE14A', '#141A3D', 1.3, .42, -9.5, .72, -3.03);
+sign('Time base', 'Stark · Rafiki · Lupinha · Timão · Braum · Edna · Engine · Dadinho · Friday', '#141A3D', '#fff', 3.6, 1, -9.5, 1.85, -6.88);
+sofa(-9.5, 5.6, Math.PI, '#3b5b8c', 2.4);
+box(.9, .4, .5, C.woodDark, -9.5, .2, 4.4);
+tallPlant(-11.3, -6.2); tallPlant(-7.6, -6.2); plant(-11.4, 6.3, .9); plant(-7.6, 6.3, .9);
+box(.9, .01, 1.8, '#4d5a62', -11.4, .045, 0); // capacho
+
+// ----- Open space (norte do corredor) -----
+bookshelf(-4.5, -6.75, 0, 3.4);
+floorPlane(4.6, 3.2, -4.4, -3.6, M('#E63B2E', {roughness:1}), .02);
+floorPlane(4, 2.6, -4.4, -3.6, M('#f2c9a6', {roughness:1}), .025);
+sofa(-4.4, -5, 0, '#1E3BB3', 2.8).position.z = -5.1;
+sofa(-6.5, -3.4, Math.PI/2, '#1E3BB3', 1.8);
+sofa(-2.3, -3.4, -Math.PI/2, '#FFC21A', 1.1);
+box(1.4, .38, .7, C.woodDark, -4.4, .19, -3.4); box(1.4, .04, .7, '#d6b48a', -4.4, .4, -3.4);
+for (let i = 0; i < 3; i++) box(.22, .05, .16, [C.red, C.teal, C.white][i], -4.8 + i*.35, .45, -3.4);
+cyl(.18, .2, .03, C.dark, -6.6, .02, -6.2); cyl(.02, .02, 1.6, C.dark, -6.6, .8, -6.2); cyl(.18, .28, .3, '#f6e7c8', -6.6, 1.65, -6.2, {emissive:'#ffe6b0', emissiveIntensity:.5});
+// mesa comunitária
+box(1.2, .07, 3, '#d6b48a', 1.6, .76, -4.1);
+for (const [dx, dz] of [[-.5, -1.4], [.5, -1.4], [-.5, 1.4], [.5, 1.4]]) box(.07, .72, .07, C.dark, 1.6 + dx, .37, -4.1 + dz);
+for (let i = 0; i < 3; i++) { const z = -5.1 + i*1; officeChair(.75, z, Math.PI/2, C.mustard); officeChair(2.45, z, -Math.PI/2, C.mustard); }
+pendant(1.6, -4.8, 2.2, '#fff1cc'); pendant(1.6, -3.4, 2.2, '#fff1cc');
+for (const [x, z, c] of [[-.6, -2.2, C.red], [.2, -1.9, C.mustard], [-.4, -6.3, C.teal]]) { const p = sph(.38, c, x, .27, z, {flatShading:false, roughness:.9}); p.scale.set(1, .7, 1); }
+tallPlant(3.4, -6.3); plant(-6.6, -1.7, .8);
+
+// ----- Café (sul do corredor) -----
+box(.65, .9, 5, '#e9e1d4', -6.55, .45, 4.1);
+box(.72, .06, 5.1, '#3c4a52', -6.52, .93, 4.1, {roughness:.35});
+box(.38, .7, 4.4, '#e9e1d4', -6.8, 2.15, 3.8);
+box(.55, .75, .7, '#20262b', -6.55, 1.33, 2.2, {metalness:.4, roughness:.35});
+box(.04, .18, .5, '#3a464f', -6.26, 1.5, 2.2); cyl(.07, .07, .05, C.red, -6.24, 1.5, 2.05, {emissive:C.red, emissiveIntensity:.8});
+box(.25, .05, .5, '#59646b', -6.35, 1.0, 2.2, {metalness:.6});
+cyl(.13, .16, .45, '#a8b2b8', -6.55, 1.18, 3.1, {metalness:.6, roughness:.3});
+for (let i = 0; i < 4; i++) cyl(.055, .045, .1, [C.red, C.teal, C.mustard, C.white][i], -6.45, 1.01, 3.6 + i*.18);
+box(.45, .04, .8, '#c9d1d5', -6.5, .95, 4.9, {metalness:.7, roughness:.2});
+box(.75, 2.05, .9, '#f6f6f2', -6.6, 1.03, 6.35, {roughness:.35});
+sign('Café', 'pausa e recarga', '#FFE14A', '#141A3D', 1.4, .6, -6.78, 2.15, 4.4, Math.PI/2);
+for (const [x, z] of [[-4, 3], [-2.4, 5.2]]) {
+  cyl(.55, .55, .05, '#f3ede3', x, 1.02, z); cyl(.04, .04, 1, C.dark, x, .5, z); cyl(.3, .35, .03, C.dark, x, .02, z);
+  for (let a = 0; a < 3; a++) stool(x + Math.cos(a*2.1 + .4)*.8, z + Math.sin(a*2.1 + .4)*.8, .72, [C.red, C.mustard, C.teal][a]);
+  pendant(x, z, 2.2, '#ffe3a6');
+}
+plant(-.6, 6.4, .8);
+
+// ----- Banheiro -----
+for (const x of [2.2, 3.4]) {
+  box(.05, 1.9, 1.5, '#7fb8c4', x - .6, 1.05, 2);
+  box(.4, .4, .2, C.white, x, .42, 1.45); cyl(.2, .17, .4, C.white, x, .2, 1.8); cyl(.21, .21, .03, C.white, x, .41, 1.8);
+  const g = grp(x - .6, 2.75, -1); box(.55, 1.75, .05, '#5fa3b2', .28, 1.0, 0, {}, g);
+}
+box(.5, .1, 2.2, '#f6f6f2', .35, .88, 4.9, {roughness:.3}); box(.45, .78, 2.1, '#e4eef1', .3, .44, 4.9);
+for (const z of [4.3, 5.5]) { cyl(.18, .13, .12, '#fff', .38, .95, z); cyl(.02, .02, .22, C.steel, .17, 1.05, z, {metalness:.8}); }
+box(.04, .9, 2, '#cfeaf2', .13, 1.65, 4.9, {metalness:.9, roughness:.05});
+plant(3.5, 6.4, .7);
+sign('WC', null, '#1E3BB3', '#fff', .6, .4, .12, 2.1, 2.4, Math.PI/2);
+
+// ----- Sala de trabalho: Stark na entrada, time ao fundo -----
+const screenCols = ['#7fd6ff', '#ffd36b', '#8ef0b8', '#ff9fb0', '#b9a7ff', '#7fe3e3', '#ffc08a', '#9fd9c4'];
+const screens = [];
+[5.6, 7.35, 9.1, 10.85].forEach((x, i) => { screens.push(desk(x, -5.3, 0, screenCols[i]).scr); officeChair(x, -4.45, 0, C.teal); });
+[5.6, 7.35, 9.1, 10.85].forEach((x, i) => { screens.push(desk(x, 5.3, Math.PI, screenCols[i + 4]).scr); officeChair(x, 4.45, Math.PI, C.teal); });
+// mesa do Stark: maior, dois monitores, de frente para o time
+const mae = grp(6.6, 0, -Math.PI/2);
+box(2.2, .06, 1, '#2A3050', 0, .75, 0, {}, mae);
+for (const sx of [-1.05, 1.05]) box(.06, .72, .9, C.dark, sx, .37, 0, {}, mae);
+for (const sx of [-.42, .42]) { box(.72, .42, .04, C.dark, sx, 1.12, -.3, {}, mae); screens.push(box(.66, .36, .01, '#ffe08a', sx, 1.12, -.277, {emissive:'#ffe08a', emissiveIntensity:.55}, mae)); }
+box(.5, .02, .16, '#d7d2c8', 0, .79, .1, {}, mae);
+officeChair(5.7, 0, -Math.PI/2, C.red);
+sign('Stark', 'orquestrador', '#141A3D', '#fff', 1.1, .38, 7.12, .6, 0, Math.PI/2);
+// quadro do Stark na parede norte
+const board = canvasTex(1024, 384, (g, w, h) => {
+  g.fillStyle = '#141A3D'; g.fillRect(0, 0, w, h);
+  g.fillStyle = '#fff'; g.font = '400 40px "Lilita One", sans-serif'; g.fillText('Quadro do Stark', 30, 52);
+  [['A fazer', '#FFE14A'], ['Fazendo', '#3A7BD5'], ['Feito', '#1E9E6A']].forEach(([t, c], i) => {
+    const x = 30 + i*330; g.fillStyle = '#26305E'; g.fillRect(x, 76, 300, 290);
+    g.fillStyle = '#fff'; g.font = '700 28px "Atkinson Hyperlegible", sans-serif'; g.fillText(t, x + 14, 114);
+    for (let k = 0; k < (i === 2 ? 2 : 3); k++) { g.fillStyle = c; g.fillRect(x + 14, 134 + k*76, 272, 60); g.fillStyle = '#141A3D66'; g.fillRect(x + 28, 150 + k*76, 170, 10); g.fillRect(x + 28, 170 + k*76, 110, 10); }
+  });
+});
+box(4.2, 1.6, .1, C.dark, 8.2, 2.05, -6.82);
+const bm = new T.Mesh(new T.PlaneGeometry(4, 1.5), new T.MeshBasicMaterial({map:board}));
+bm.position.set(8.2, 2.05, -6.76); scene.add(bm);
+for (const [x, z] of [[8.2, -3.2], [8.2, 3.2]]) pendant(x, z, 2.3, '#fff4d6');
+tallPlant(11.4, -.9); tallPlant(11.4, .9); plant(4.6, -6.3, .8); plant(4.4, 6.5, .7);
+// árvores do lado de fora
+for (const [x, z] of [[-15, -5], [-15, 5], [-4, 10], [9, 10.5], [15, -4], [15.5, 5]]) { cyl(.18, .24, 1.4, C.woodDark, x, .7, z); sph(1.3, C.plant, x, 2.1, z); sph(.9, C.plant2, x + .5, 2.8, z - .3); }
+
+// ---------- Personagens (mesmo modelo da página de personagens) ----------
+let CH;
+{
+// ---------- Personagens: traço de desenho (sombreado chapado + contorno) ----------
+const grad = (() => { const d = new Uint8Array([140, 140, 140, 255, 205, 205, 205, 255, 255, 255, 255, 255]); const t = new T.DataTexture(d, 3, 1, T.RGBAFormat); t.minFilter = t.magFilter = T.NearestFilter; t.needsUpdate = true; return t; })();
+// "massinha impressa": luz desenhada, não simulada. Lado claro e lado de sombra com corte seco,
+// sombra em azul-tinta com retícula de gibi, recorte de luz na borda e um ponto de brilho de brinquedo.
+const RIM = sh => { sh.fragmentShader = sh.fragmentShader.replace('#include <output_fragment>', `
+  vec3 nV = normalize(normal), vV = normalize(vViewPosition), kL = normalize(vec3(.6, .55, .55));
+  float bL = max(dot(diffuseColor.rgb, vec3(.299, .587, .114)), .03);
+  float amb = clamp(dot(outgoingLight - totalEmissiveRadiance, vec3(.299, .587, .114))/bL, .55, 1.05);
+  float nd = dot(nV, kL);
+  float lit = smoothstep(-.34, -.24, nd);
+  vec3 base = diffuseColor.rgb, shad = base*mix(vec3(.6, .64, .9), vec3(.82, .66, .7), smoothstep(.04, .22, base.r - base.b));
+  vec2 q = gl_FragCoord.xy/DOT_PX; q = vec2(q.x - q.y, q.x + q.y)*.7071;
+  float shK = 1.0 - smoothstep(-.34, .05, nd);
+  float dm = 1.0 - smoothstep(.34*shK - .06, .34*shK + .06, length(fract(q) - .5));
+  vec3 col = mix(shad, base, lit);
+  col = mix(col, col*vec3(.55, .6, .95), dm*.55*(1.0 - lit*.6));
+  float rimK = 1.0 - max(dot(nV, vV), 0.0);
+  col += vec3(1.0, .96, .88)*smoothstep(.68, .9, rimK)*.22*(1.0 - lit);
+  col += vec3(1.0)*smoothstep(.965, .995, dot(nV, normalize(kL + vV)))*.28;
+  outgoingLight = col*mix(1.0, amb, .5) + totalEmissiveRadiance;
+#include <output_fragment>`).replace('DOT_PX', (4.5*Math.min(devicePixelRatio || 1, 2)).toFixed(1)); };
+const tmats = {};
+const TM = (c, o={}) => { const k = c + JSON.stringify(o); if (tmats[k]) return tmats[k]; const {metalness, roughness, flatShading, noOut, ...rest} = o; const m = new T.MeshToonMaterial({color:new T.Color(c).convertSRGBToLinear(), gradientMap:grad, ...rest}); m.onBeforeCompile = RIM; return (tmats[k] = m); };
+
+const OUT = new T.MeshBasicMaterial({color:'#141A3D', side:T.BackSide});
+OUT.onBeforeCompile = s => { s.vertexShader = s.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n  transformed += normal * 0.012;'); };
+const put = (geo, c, p, x=0, y=0, z=0, o) => {
+  const mat = c.isMaterial ? c : TM(c, o);
+  const m = new T.Mesh(geo, mat); m.position.set(x, y, z); m.castShadow = true; p.add(m);
+  if (!(o && o.noOut) && !mat.transparent && !/Plane|Circle/.test(geo.type)) { geo.computeBoundingSphere(); if (geo.boundingSphere.radius > .032) { const h = new T.Mesh(geo, OUT); m.add(h); } }
+  return m;
+};
+const box = (w, h, d, c, p, x, y, z, o) => put(new T.BoxGeometry(w, h, d), c, p, x, y, z, o);
+const cyl = (rt, rb, h, c, p, x, y, z, o, s=24) => put(new T.CylinderGeometry(rt, rb, h, s), c, p, x, y, z, o);
+const sph = (r, c, p, x, y, z, o) => put(new T.SphereGeometry(r, 24, 16), c, p, x, y, z, o);
+const cap = (r, l, c, p, x, y, z, o) => put(new T.CapsuleGeometry(r, l, 6, 16), c, p, x, y, z, o);
+const tor = (r, t, c, p, x, y, z, o, arc=Math.PI*2) => put(new T.TorusGeometry(r, t, 12, 32, arc), c, p, x, y, z, o);
+const cone = (r, h, c, p, x, y, z, o, s=12) => put(new T.ConeGeometry(r, h, s), c, p, x, y, z, o);
+const shell = (r, c, p, ps, pl, ts, tl, o) => put(new T.SphereGeometry(r, 28, 14, ps, pl, ts, tl), c, p, 0, 0, 0, o);
+const node = (p, x=0, y=0, z=0) => { const g = new T.Group(); g.position.set(x, y, z); p.add(g); return g; };
+const tex = (w, h, draw) => { const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d'), w, h); const t = new T.CanvasTexture(c); t.encoding = T.sRGBEncoding; return t; };
+
+// formas contínuas: perfil girado (torso, membros) em vez de peças encaixadas
+const lathe = (pts, c, p, x=0, y=0, z=0, o, seg=28) => put(new T.LatheGeometry(pts.map(([r, h]) => new T.Vector2(r, h)), seg), c, p, x, y, z, o);
+const tube = (pts, rad, c, p, x=0, y=0, z=0) => put(new T.TubeGeometry(new T.CatmullRomCurve3(pts.map(v => new T.Vector3(...v))), 16, rad, 8), c, p, x, y, z, {noOut:true});
+// cabeça com queixo levemente afinado
+const HEAD = (() => { const g = new T.SphereGeometry(.3, 36, 26); const p = g.attributes.position;
+  for (let i = 0; i < p.count; i++) { const y = p.getY(i); if (y < 0) { const u = -y/.3, k = 1 - .15*Math.pow(u, 1.6); p.setX(i, p.getX(i)*k); p.setZ(i, p.getZ(i)*(1 - .05*u)); } }
+  g.computeVertexNormals(); return g; })();
+
+// corpo com proporções por personagem: pernas, tronco, braços com cotovelo e cabeça
+function person(o) {
+  const W = o.wide || 1, s = o.scale || 1, L = (o.leg || .44)*.96, TL = (o.torso || .26)*1.04, AL = (o.armL || .2)*1.02, HS = (o.headS || 1)*1.04, LW = o.legW || 1, SS = o.shoeS || 1;
+  const hy = L + .12;
+  const root = new T.Group(); const bob = node(root); bob.scale.setScalar(s);
+  const legs = [-1, 1].map(sd => {
+    const hip = node(bob, sd*(o.stance || .1)*W, hy, 0);
+    const k = Math.min(W, 1.3)*LW*1.3;
+    // perna com panturrilha e coxa desenhadas
+    lathe([[0, 0], [.044*k, 0], [.05*k, .1*L], [.062*k, .3*L], [.055*k, .47*L], [.064*k, .58*L], [.078*k, .82*L], [.082*k, .95*L], [0, L]], o.pants, hip, 0, -L, 0);
+    // tênis: cabedal arredondado sobre sola de cápsula
+    const up = sph(.095*SS, o.shoes, hip, 0, -L - .02, .045); up.scale.set(1.02, .62, 1.55);
+    const so = cap(.07*SS, .14*SS, o.sole || o.shoes, hip, 0, -L - .065, .05, {noOut:!!o.sole}); so.rotation.x = Math.PI/2; so.scale.set(1.2, 1.05, .42);
+    return hip;
+  });
+  // quadril e tronco num só perfil: cintura, peito e ombros
+  const ty = hy - .05 + (TL + .4)/2, top = ty + (TL + .4)/2, b0 = hy - .1, tH = top - b0;
+  const pel = lathe([[0, 0], [.17*W, 0], [.2*W, .07], [.195*W, .16], [0, .17]], o.pants, bob, 0, b0, 0); pel.scale.z = .8;
+  const torso = lathe([[0, .06], [.19*W, .06], [.205*W, .18*tH], [.2*W, .38*tH], [.205*W, .6*tH], [.21*W, .76*tH], [.19*W, .88*tH], [.14*W, .97*tH], [.07, tH], [0, tH]], o.shirt, bob, 0, b0, 0);
+  torso.scale.z = .76*(o.depth || 1);
+  const arms = [-1, 1].map(sd => {
+    const sh = node(bob, sd*(.2*W + .04), top - .13, 0);
+    const up = o.upper || o.sleeve || o.shirt, lo = o.arm || o.sleeve || o.shirt, ua = AL/2 + .1, aw = Math.min(W, 1.6)*1.3;
+    sph(.064*aw, up, sh, 0, 0, 0);
+    lathe([[0, 0], [.049*aw, 0], [.054*aw, .3*ua], [.062*aw, .78*ua], [.064*aw, ua], [0, ua]], up, sh, 0, -ua, 0);
+    const el = node(sh, 0, -ua, 0);
+    sph(.05*aw, lo, el, 0, 0, 0, {noOut:true});
+    lathe([[0, 0], [.037*aw, 0], [.041*aw, .18*ua], [.052*aw, .72*ua], [.05*aw, ua], [0, ua]], lo, el, 0, -ua, 0);
+    // mão em luva: palma achatada e polegar
+    const hand = node(el, 0, -ua - .03, 0), hs = o.handS || 1, hc = o.hand || o.skin;
+    const palm = sph(.062*hs, hc, hand, 0, 0, 0); palm.scale.set(.9, 1.05, .72);
+    const th = cap(.021*hs, .03*hs, hc, hand, -sd*.046*hs, .01, .022*hs, {noOut:true}); th.rotation.z = sd*.7;
+    sh.rotation.z = sd*.1;
+    return {sh, el, hand};
+  });
+  cyl(.055*Math.max(1, W*.8), .066*Math.max(1, W*.8), .12, o.skin, bob, 0, top - .03, 0);
+  const head = node(bob, 0, top + .23*HS, 0); head.scale.setScalar(HS);
+  if (!o.noHead) put(HEAD, o.skin, head);
+  if (o.ears) for (const sd of [-1, 1]) { const e = sph(.06, o.skin, head, sd*.285, -.03, -.01); e.scale.set(.42, .78, .6); }
+  return {root, bob, torso, arms, legs, head, eyes:[], s, hy, ty, top, W, skin:o.skin, hTop:(top + .55*HS)*s};
+}
+// rosto: olhos com brilho e linha de cílios, sobrancelhas curvas, nariz e boca desenhada
+function face(r, f={}) {
+  const h = r.head, ex = f.ex || .11, es = f.eyeS || 1;
+  r.eyes = [-1, 1].map(sd => {
+    const g = node(h, sd*ex, .03, .255);
+    const w = sph(.043*es, f.iris || '#2a1e12', g, 0, 0, .02, {noOut:true}); w.scale.set(.8, 1.12, .5);
+    sph(.012, '#ffffff', g, .012, .018, .041, {noOut:true, emissive:'#ffffff', emissiveIntensity:.8});
+    sph(.006, '#ffffff', g, -.012, -.016, .04, {noOut:true, emissive:'#ffffff', emissiveIntensity:.8});
+    if (f.lid) { const l = put(new T.SphereGeometry(.041*es, 20, 8, 0, Math.PI*2, 0, Math.PI/2), r.skin, g, 0, 0, .022, {noOut:true}); l.scale.set(.92, 1.15, .56); l.rotation.x = f.lid; }
+    else { const lash = tor(.043*es, .0065, '#141A3D', g, 0, .002, .03, {noOut:true}, Math.PI*.78); lash.rotation.z = Math.PI*.11 + sd*.12; lash.scale.y = 1.12; }
+    return g;
+  });
+  if (f.brow) for (const sd of [-1, 1]) { const b = tor(.075, .012*(f.browT || 1), f.brow, h, sd*ex, .085, .262, {noOut:true}, 1.05); b.rotation.z = Math.PI/2 - .525 + sd*(f.browA ?? -.12); b.scale.z = .6; }
+  if (!f.noNose) { const n = sph(.026, f.nose || r.skinD || r.skin, h, 0, -.035, .29, {noOut:true}); n.scale.set(.85, 1, .7); tube([[.008, .03, -.012], [.026, -.006, .004], [.008, -.026, .008]], .0055, '#141A3D', h, 0, -.035, .29); }
+  if (/grin|big|smile/.test(f.mouth || 'smile')) for (const sd of [-1, 1]) tube([[sd*.075, -.08, .0], [sd*.088, -.105, .004], [sd*.078, -.128, .0]], .0045, '#141A3D', h, 0, -.0, .262);
+  const mz = .283, mc = '#5a2018';
+  if (f.mouth === 'grin') { const m = put(new T.CircleGeometry(.09, 24, Math.PI, Math.PI), '#ffffff', h, 0, -.095, mz + .008); m.rotation.x = -.3; const l = tor(.09, .011, '#4a1e18', h, 0, -.095, mz + .006, {noOut:true}, Math.PI); l.rotation.set(-.3, 0, Math.PI); box(.18, .008, .004, '#4a1e18', h, 0, -.095, mz + .012, {noOut:true}).rotation.x = -.3; }
+  else if (f.mouth === 'big') { const m = put(new T.CircleGeometry(.075, 24, Math.PI, Math.PI), '#7a2424', h, 0, -.1, mz + .008); m.rotation.x = -.3; const tg = put(new T.CircleGeometry(.035, 16, Math.PI, Math.PI), '#f07a7a', h, 0, -.135, mz + .004); tg.rotation.x = -.3; box(.12, .02, .004, '#ffffff', h, 0, -.108, mz + .014, {noOut:true}).rotation.x = -.3; }
+  else if (f.mouth === 'smirk') tube([[-.04, -.002, 0], [.005, -.016, .008], [.04, -.006, .004], [.06, .012, -.006]], .0085, mc, h, 0, -.11, .272);
+  else if (f.mouth !== 'none') tube([[-.055, .008, -.006], [-.025, -.012, .006], [.025, -.012, .006], [.055, .008, -.006]], .0085, mc, h, 0, -.11, .272);
+  if (f.cheek) for (const sd of [-1, 1]) { const c = sph(.045, f.cheek, h, sd*.17, -.07, .225, {transparent:true, opacity:.28}); c.scale.z = .3; }
+}
+function hairCap(r, c, top=.95, back=1.9, rad=.315) {
+  shell(rad, c, r.head, 0, Math.PI*2, 0, top);
+  shell(rad, c, r.head, Math.PI, Math.PI, 0, back);
+}
+// pose: mão na cintura (sd -1 esquerda, 1 direita)
+const handOnHip = (a, sd) => { a.sh.rotation.set(.15, 0, sd*.62); a.el.rotation.set(0, 0, -sd*1.75); };
+const C = {ink:'#141A3D', red:'#E63B2E', white:'#fafafa', gold:'#FFC21A'};
+const R = [];
+function mk(id, name, role, color, traits, sig, build, tag) { R.push({id, name, role, color, traits, sig, tag, ...build()}); }
+
+// ----- Danthzz -----
+mk('danthzz', 'Danthzz', 'Recepção · leva as demandas ao Stark', '#141A3D',
+  ['Adulto atlético, ombros largos e braços fortes', 'Cabelo escuro cacheado no topo, laterais baixas e barba cheia', 'Camiseta preta justa, calça cargo preta com bolsos laterais e relógio', 'Tênis preto de sola branca e a pasta das demandas'],
+  'Assinatura: confere a pasta de demandas e segue a rota até o Stark.', () => {
+  const sk = '#b97a4f';
+  const r = person({ears:true, skin:sk, shirt:'#1b1b1e', pants:'#17171a', shoes:'#1b1b1e', sole:'#f2f2f2', wide:1.42, leg:.6, torso:.36, armL:.3, headS:.84, upper:sk, arm:sk, legW:1.1});
+  r.skinD = '#9a6038';
+  face(r, {brow:'#1b1410', browT:1.5, browA:-.04, iris:'#2a1a10', mouth:'smile', eyeS:1.1});
+  r.eyes.forEach(g => g.position.z += .035);
+  hairCap(r, '#2a1e16', .95, 1.8, .305);
+  for (let i = 0; i < 9; i++) sph(.085, '#1b1410', r.head, (i > 4 ? -.15 + (i - 5)*.1 : -.2 + i*.1), .31 + (i > 4 ? .05 : 0), (i > 4 ? -.05 : .04), {noOut:i % 2 > 0});
+  for (let i = 0; i < 24; i++) { const th = .1 + (i % 4)*.17, ph = i*2.4; sph(.068, '#1b1410', r.head, -Math.cos(ph)*Math.sin(th)*.31, Math.cos(th)*.31 + .05, Math.sin(ph)*Math.sin(th)*.31 - .02, {noOut:i % 3 > 0}); }
+  shell(.318, '#1b1410', r.head, .22, Math.PI - .44, 1.86, .8); // barba
+  const mus = sph(.05, '#1b1410', r.head, 0, -.075, .292, {noOut:true}); mus.scale.set(2, .55, .5);
+  for (const sd of [-1, 1]) box(.05, .16, .1, '#1b1410', r.head, sd*.285, -.02, .02, {noOut:true});
+  r.arms.forEach(a => cyl(.09*r.W, .085*r.W, .14, '#1b1b1e', a.sh, 0, -.06, 0));
+  r.legs.forEach((l, i) => box(.1, .15, .12, '#121214', l, (i ? 1 : -1)*.09, -.28, 0));
+  cyl(.06, .06, .05, '#0d0d0f', r.arms[0].el, 0, -.2, 0);
+  const fold = node(r.arms[1].hand, -.02, .05, .1); box(.3, .38, .04, '#E63B2E', fold, 0, 0, 0);
+  const papers = [0, 1, 2].map(i => box(.26, .32, .01, ['#fff', '#fff6d6', '#e6f4ff'][i], fold, 0, .02, .025 + i*.008, {noOut:true}));
+  r.arms[1].sh.rotation.x = -.35; r.arms[1].el.rotation.x = -1.1; r.arms[0].sh.rotation.z = -.18;
+  return {...r, tick(t) { papers.forEach((p, i) => { p.position.y = .02 + Math.max(0, Math.sin(t*3 + i))*.04; }); r.head.rotation.y = Math.sin(t*.7)*.2; }};
+});
+
+// ----- Stark -----
+const holoTex = () => tex(256, 160, (g, w, h) => { g.fillStyle = 'rgba(90,200,255,.25)'; g.fillRect(0, 0, w, h); g.strokeStyle = '#8fe3ff'; g.lineWidth = 4; g.strokeRect(4, 4, w - 8, h - 8); [['#FFC21A', .7], ['#7fe3ff', .45], ['#8ec07c', .9]].forEach(([c, k], i) => { g.fillStyle = 'rgba(255,255,255,.5)'; g.fillRect(20, 26 + i*44, 200, 22); g.fillStyle = c; g.fillRect(20, 26 + i*44, 200*k, 22); }); });
+mk('stark', 'Stark', 'Orquestrador', '#D7263D',
+  ['Cabelo castanho volumoso penteado para cima', 'Bigode e cavanhaque ligados, meio sorriso de canto', 'Camisa branca, colete cinza, gravata vermelha e calça cinza', 'Mão na cintura e um painel holográfico com as tarefas do time'],
+  'Assinatura: distribui as tarefas deslizando o dedo no painel holográfico.', () => {
+  const sk = '#e8b894';
+  const r = person({ears:true, skin:sk, shirt:'#f4f4f2', pants:'#5f676c', shoes:'#1a1d20', wide:1.05, leg:.56, torso:.32, armL:.28, headS:.9});
+  r.skinD = '#c9926c';
+  face(r, {brow:'#3b2618', browT:1.5, browA:-.2, iris:'#4a2e1a', mouth:'smirk', lid:.35});
+  hairCap(r, '#4a2e1a', .95, 1.8, .315);
+  for (let i = 0; i < 8; i++) { const q = sph(.12, '#4a2e1a', r.head, -.17 + i*.048, .33 + Math.sin(i*.9)*.03, .12 - Math.abs(i - 3.5)*.02, {noOut:i % 2 > 0}); q.scale.set(.9, 1.15, 1.3); }
+  const mus = sph(.045, '#3b2618', r.head, 0, -.072, .292, {noOut:true}); mus.scale.set(2.1, .5, .5);
+  const go = cone(.045, .09, '#3b2618', r.head, 0, -.25, .2, {noOut:true}); go.rotation.x = Math.PI + .55;
+  const vest = cap(.215*r.W, .3, '#3f474d', r.bob, 0, r.ty - .02, 0); vest.scale.set(1, 1, .82);
+  box(.09, .34, .02, '#f4f4f2', r.bob, 0, r.ty + .08, .175, {noOut:true});
+  box(.05, .26, .02, '#b3261e', r.bob, 0, r.ty + .06, .185); box(.07, .05, .025, '#b3261e', r.bob, 0, r.top - .12, .185);
+  for (let i = 0; i < 3; i++) sph(.014, '#141A3D', r.bob, .065, r.ty - .02 - i*.07, .18, {noOut:true});
+  const holo = node(r.arms[1].hand, 0, .2, .12);
+  holo.rotation.x = -.5; put(new T.PlaneGeometry(.56, .34), new T.MeshBasicMaterial({map:holoTex(), transparent:true, side:T.DoubleSide, depthWrite:false}), holo, 0, 0, 0);
+  handOnHip(r.arms[0], -1);
+  r.arms[1].sh.rotation.x = -.45; r.arms[1].el.rotation.x = -1.05;
+  return {...r, tick(t) { holo.position.x = Math.sin(t*1.4)*.05; holo.rotation.y = .5 + Math.sin(t*1.4)*.25; r.arms[1].sh.rotation.z = .2 + Math.sin(t*1.4)*.1; r.head.rotation.y = -.15 + Math.sin(t*.6)*.1; }};
+});
+
+// ----- Rafiki -----
+mk('rafiki', 'Rafiki', 'Produto', '#1E9E6A',
+  ['Sábio mandril de pelo grisalho, cara comprida e olhar de quem enxerga longe', 'Focinho com faixa vermelha e laterais azuis, barbicha branca e óculos redondos dourados', 'Cardigã verde de botões com bolso de post-its, calça terra e pés descalços', 'Cajado com uma bússola no topo e o mapa do produto enrolado na mão'],
+  'Assinatura: consulta a bússola, aponta o norte com o cajado e desenrola o mapa.', () => {
+  const fur = '#8d8478', furL = '#b9b2a6', face0 = '#d9b49a';
+  const r = person({skin:face0, shirt:'#2f8f6f', pants:'#6b5640', shoes:'#5a4c40', upper:'#2f8f6f', arm:fur, sole:'#3e342b', scale:.92, headS:1.05, leg:.4, torso:.34, armL:.3, wide:1.12});
+  r.skinD = '#c4977a';
+  face(r, {brow:'#e9e4da', browT:1.6, browA:-.22, iris:'#c9861c', mouth:'none', noNose:true, lid:.3, ex:.1});
+  r.hTop += .3*r.s;
+  r.eyes.forEach(g => g.position.y += .05);
+  hairCap(r, fur, 1.1, 2.1, .318);
+  for (const sd of [-1, 1]) { const m = sph(.12, furL, r.head, sd*.27, .02, -.02); m.scale.set(.6, 1.1, 1); }
+  for (let i = 0; i < 5; i++) { const t = cone(.05, .16, furL, r.head, -.12 + i*.06, .33, -.04 - Math.abs(i - 2)*.02, {noOut:true}); t.rotation.x = -.3; }
+  // focinho de mandril
+  const mz = node(r.head, 0, -.08, .22);
+  const sn = cap(.1, .14, face0, mz, 0, 0, .06); sn.rotation.x = Math.PI/2 - .25; sn.scale.set(1.05, 1, .9);
+  const ridge = cap(.026, .16, '#d8342c', mz, 0, .07, .1, {noOut:true}); ridge.rotation.x = Math.PI/2 - .55;
+  for (const sd of [-1, 1]) { const b = cap(.05, .12, '#4f7fc9', mz, sd*.075, .015, .09, {noOut:true}); b.rotation.x = Math.PI/2 - .3; b.scale.set(.7, 1, 1); }
+  sph(.034, '#7a2420', mz, 0, .02, .205, {noOut:true});
+  for (const sd of [-1, 1]) sph(.014, '#3a1510', mz, sd*.022, .0, .24, {noOut:true});
+  const mo = tor(.06, .011, '#5a2a20', mz, 0, -.07, .15, {noOut:true}, Math.PI); mo.rotation.set(-.4, 0, Math.PI);
+  const goatee = cone(.06, .16, '#f1ece2', r.head, 0, -.27, .17); goatee.rotation.x = Math.PI + .35;
+  // óculos redondos
+  for (const sd of [-1, 1]) tor(.075, .012, '#d4a72c', r.head, sd*.1, .08, .3, {noOut:true});
+  box(.06, .012, .012, '#d4a72c', r.head, 0, .09, .31, {noOut:true});
+  // cardigã
+  const cg = cap(.205*r.W, .3, '#2f8f6f', r.bob, 0, r.ty - .03, 0); cg.scale.set(1, 1, .86);
+  box(.05, .36, .02, '#f3e9d2', r.bob, 0, r.ty + .02, .175, {noOut:true});
+  for (let i = 0; i < 4; i++) sph(.02, '#d4a72c', r.bob, .045, r.ty + .14 - i*.09, .18, {noOut:true});
+  box(.13, .11, .03, '#267559', r.bob, -.11, r.ty - .1, .17);
+  [['#ffd36b', -.14], ['#ff9fb0', -.11], ['#8ef0b8', -.08]].forEach(([c, x]) => box(.05, .05, .01, c, r.bob, x, r.ty - .03, .18, {noOut:true}));
+  // rabo curto
+  const tail = cap(.035, .14, fur, r.bob, 0, r.hy, -.17); tail.rotation.x = -.9;
+  // cajado com bússola (mão esquerda)
+  const st = node(r.arms[0].hand, 0, 0, .02); st.rotation.x = 1.45;
+  cyl(.025, .03, 1.55, '#7a5230', st, 0, .3, 0);
+  const comp = node(st, 0, 1.12, 0);
+  cyl(.11, .11, .04, '#d4a72c', comp, 0, 0, 0).rotation.x = Math.PI/2;
+  put(new T.CircleGeometry(.09, 24), '#fdf8ec', comp, 0, 0, .021, {noOut:true});
+  const needle = node(comp, 0, 0, .026);
+  const nN = cone(.022, .09, '#d8342c', needle, 0, .045, 0, {noOut:true}, 4);
+  const nS = cone(.022, .09, '#e9e4da', needle, 0, -.045, 0, {noOut:true}, 4); nS.rotation.z = Math.PI;
+  r.arms[0].sh.rotation.set(-.25, 0, -.12); r.arms[0].el.rotation.x = -1.2;
+  // mapa do produto enrolado (mão direita)
+  const mp = node(r.arms[1].hand, 0, .02, .06);
+  const roll = cyl(.04, .04, .3, '#f3e9d2', mp, 0, 0, 0); roll.rotation.z = Math.PI/2;
+  const sheet = box(.28, .2, .01, '#f3e9d2', mp, 0, -.12, .02, {noOut:true});
+  [['#2f8f6f', .06], ['#FFC21A', 0], ['#E63B2E', -.06]].forEach(([c, y]) => box(.18, .02, .005, c, sheet, -.02, y, .008, {noOut:true}));
+  r.arms[1].sh.rotation.set(-.55, 0, .2); r.arms[1].el.rotation.x = -1.3;
+  return {...r, tick(t) { needle.rotation.z = Math.sin(t*.8)*.6 + Math.sin(t*2.3)*.15; r.head.rotation.x = Math.sin(t*1.1)*.06; r.head.rotation.y = Math.sin(t*.5)*.2; sheet.scale.y = .75 + Math.sin(t*1.3)*.25; }};
+});
+
+// ----- Lupinha -----
+const plaid = () => tex(128, 128, (g, w) => { g.fillStyle = '#a7774a'; g.fillRect(0, 0, w, w); g.strokeStyle = '#6e4a2c'; g.lineWidth = 6; for (let i = 0; i < w; i += 32) { g.beginPath(); g.moveTo(i, 0); g.lineTo(i, w); g.moveTo(0, i); g.lineTo(w, i); g.stroke(); } g.strokeStyle = '#d9b27c'; g.lineWidth = 2; for (let i = 16; i < w; i += 32) { g.beginPath(); g.moveTo(i, 0); g.lineTo(i, w); g.moveTo(0, i); g.lineTo(w, i); g.stroke(); } });
+mk('lupinha', 'Lupinha', 'Pesquisa', '#9A5B24',
+  ['Pequeno detetive de olhos grandes, bochechas rosadas e sorrisão', 'Chapéu xadrez de caçador com abas e laço no topo', 'Sobretudo bege até os joelhos, gravata, bolsa a tiracolo e bloquinho no bolso', 'Lupa erguida na altura do rosto'],
+  'Assinatura: ergue a lupa e procura pistas para os lados.', () => {
+  const r = person({ears:true, skin:'#f3cfae', shirt:'#c9a274', pants:'#4e3322', shoes:'#7a4a2a', scale:.86, headS:1.15, leg:.36, torso:.28, armL:.22});
+  r.skinD = '#e0a888';
+  face(r, {brow:'#5a3420', iris:'#3a2414', cheek:'#f08a8a', mouth:'big', eyeS:1.25});
+  hairCap(r, '#5a3420', .95, 1.85, .31);
+  for (let i = 0; i < 5; i++) sph(.06, '#5a3420', r.head, -.16 + i*.08, .17, .24 - Math.abs(i - 2)*.02, {noOut:true});
+  const pm = new T.MeshToonMaterial({map:plaid(), gradientMap:grad});
+  put(new T.SphereGeometry(.335, 28, 14, 0, Math.PI*2, 0, 1.2), pm, r.head, 0, .04, 0);
+  for (const z of [1, -1]) { const b = put(new T.CylinderGeometry(.27, .27, .03, 24, 1, false, z > 0 ? -Math.PI/2 : Math.PI/2, Math.PI), pm, r.head, 0, .12, z*.25); b.rotation.x = z*.3; }
+  for (const sd of [-1, 1]) { const fl = put(new T.BoxGeometry(.03, .2, .15), pm, r.head, sd*.322, -.05, 0); fl.rotation.z = -sd*.1; }
+  for (const sd of [-1, 1]) { const k = box(.08, .03, .05, '#6e4a2c', r.head, sd*.05, .375, 0); k.rotation.z = sd*.5; }
+  cyl(.215, .28, .42, '#c9a274', r.bob, 0, r.hy - .12, 0);
+  for (const sd of [-1, 1]) { const lp = box(.08, .22, .03, '#b38d5e', r.bob, sd*.08, r.ty + .1, .16); lp.rotation.z = -sd*.35; }
+  box(.08, .14, .02, '#ffffff', r.bob, 0, r.ty + .12, .165, {noOut:true}); box(.03, .13, .02, '#3b2618', r.bob, 0, r.ty + .1, .172, {noOut:true});
+  for (let i = 0; i < 3; i++) for (const sd of [-1, 1]) sph(.018, '#4a3020', r.bob, sd*.07, r.ty - .05 - i*.1, .16, {noOut:true});
+  box(.08, .1, .02, '#fff', r.bob, -.11, r.ty + .02, .165); box(.07, .015, .021, '#E63B2E', r.bob, -.11, r.ty + .06, .166, {noOut:true});
+  const strap = box(.04, .7, .03, '#6b4423', r.bob, 0, r.ty, .17); strap.rotation.z = .68;
+  box(.2, .16, .09, '#7a4a2a', r.bob, .24, r.hy - .02, .08);
+  const mg = node(r.arms[1].hand, 0, .02, .04); mg.scale.setScalar(1.45); tor(.1, .02, '#2A3050', mg, 0, .17, 0); const lens = put(new T.CircleGeometry(.09, 24), '#cdeff7', mg, 0, .17, 0, {transparent:true, opacity:.55, emissive:'#cdeff7', emissiveIntensity:.3}); cyl(.018, .018, .14, '#2A3050', mg, 0, .02, 0);
+  r.arms[1].sh.rotation.set(-.6, 0, .35); r.arms[1].el.rotation.x = -1.5;
+  return {...r, tick(t) { r.head.rotation.y = Math.sin(t*.9)*.4; r.arms[1].sh.rotation.x = -.6 + Math.sin(t*.9)*.15; lens.material.emissiveIntensity = .2 + Math.max(0, Math.sin(t*2))*.5; }};
+});
+
+// ----- Timão -----
+mk('timao', 'Timão', 'Tester / QA', '#0E9C9C',
+  ['Suricato esguio de pescoço comprido, sempre em pé e alerta', 'Focinho fino, olhos grandes dentro de manchas escuras e orelhinhas escuras', 'Barriga clara, listras nas costas e rabo comprido com a ponta escura', 'Patinhas dobradas na frente e a prancheta de checklist'],
+  'Assinatura: fica na ponta dos pés e vira a cabeça vigiando tudo.', () => {
+  const tan = '#c98f5a', light = '#efcfa4', dark = '#4a2e1a';
+  const r = person({skin:tan, shirt:tan, pants:tan, shoes:dark, hand:dark, noHead:true, wide:.72, torso:.52, leg:.3, armL:.2, headS:.92, legW:1.2});
+  const belly = sph(.16, light, r.bob, 0, r.ty, .07, {noOut:true}); belly.scale.set(.85, 2.1, .55);
+  for (let i = 0; i < 5; i++) box(.18, .03, .05, dark, r.bob, 0, r.ty - .18 + i*.1, -.12, {noOut:true});
+  cyl(.07, .09, .16, tan, r.bob, 0, r.top + .03, 0);
+  r.head.position.y += .08;
+  const hm = sph(.25, tan, r.head, 0, 0, 0); hm.scale.set(.82, .9, 1.12);
+  const sn = cone(.12, .3, light, r.head, 0, -.08, .3); sn.rotation.x = Math.PI/2 + .25;
+  sph(.04, '#140c06', r.head, 0, -.12, .44, {noOut:true});
+  for (const sd of [-1, 1]) { const p = sph(.09, dark, r.head, sd*.09, .04, .17, {noOut:true}); p.scale.set(.9, 1.25, .6); const e = sph(.06, dark, r.head, sd*.2, .05, -.04); e.scale.set(.45, 1, .9); }
+  r.eyes = [-1, 1].map(sd => { const g = node(r.head, sd*.09, .05, .215); sph(.052, '#ffffff', g, 0, 0, 0, {noOut:true}).scale.set(.9, 1.15, .5); sph(.028, '#140c06', g, 0, -.005, .024, {noOut:true}); sph(.009, '#ffffff', g, .01, .01, .04, {noOut:true}); return g; });
+  const sm = tor(.04, .008, '#3a1e10', r.head, .02, -.2, .32, {noOut:true}, Math.PI*.8); sm.rotation.set(-.6, 0, Math.PI + .3);
+  const tail = node(r.bob, 0, r.hy - .1, -.13);
+  for (let i = 0; i < 12; i++) { const a = i/11; sph(.045 - a*.02, a > .75 ? dark : tan, tail, .1*a, -.4*Math.sin(a*Math.PI*.55) + (a > .7 ? (a - .7)*.6 : 0), -i*.06, {noOut:a < .9}); }
+  const clip = node(r.arms[0].hand, .02, .06, .08); box(.2, .26, .02, '#7a5233', clip, 0, 0, 0); box(.17, .21, .01, '#fff', clip, 0, -.01, .015, {noOut:true});
+  for (let i = 0; i < 3; i++) box(.1, .015, .01, '#1E3BB3', clip, .01, .05 - i*.06, .022, {noOut:true});
+  r.arms.forEach((a, i) => { a.sh.rotation.set(-.35, 0, (i ? 1 : -1)*.15); a.el.rotation.x = -1.55; });
+  return {...r, tick(t) { r.head.rotation.y = Math.sin(t*1.4)*.75*(Math.sin(t*.5) > 0 ? 1 : .2); r.bob.position.y = Math.max(0, Math.sin(t*.7))*.07; tail.rotation.y = Math.sin(t*2)*.15; }};
+});
+
+// ----- Braum -----
+mk('braum', 'Braum', 'Cyber security e privacidade', '#3A7BD5',
+  ['Grandalhão de peito largo, braços enormes e pernas abertas em base firme', 'Careca, barba cheia e bigodão, sempre de sorriso largo', 'Cachecol azul, colete escuro, calça marrom larga, joelheiras e botas com fivela', 'O escudo é uma porta de cofre gigante com segredo e cadeado'],
+  'Assinatura: ergue a porta-cofre em guarda, protegendo o time.', () => {
+  const sk = '#e0a782';
+  const r = person({ears:true, skin:sk, shirt:'#2A3050', pants:'#5a3a2a', shoes:'#2A3050', upper:sk, arm:sk, wide:1.9, leg:.44, torso:.36, armL:.3, headS:.78, scale:1.12, stance:.13, legW:1.5, handS:1.5});
+  r.skinD = '#c88664';
+  r.legs.forEach((l, i) => { l.rotation.z = (i ? 1 : -1)*.14; });
+  face(r, {brow:'#5a3a22', browT:2, browA:.18, iris:'#3a2a1a', mouth:'grin', lid:.45});
+  shell(.322, '#6a4426', r.head, .1, Math.PI - .2, 1.6, 1.1);
+  const mu = sph(.065, '#6a4426', r.head, 0, -.06, .3); mu.scale.set(2.6, .7, .6);
+  const sc = tor(.26, .09, '#3b5b8c', r.bob, 0, r.top - .04, 0); sc.rotation.x = Math.PI/2;
+  box(.62, .09, .34, '#6b4423', r.bob, 0, r.hy + .04, 0); box(.14, .12, .05, C.gold, r.bob, 0, r.hy + .04, .18);
+  box(.2, .3, .03, '#4a3020', r.bob, 0, r.hy - .14, .17);
+  r.legs.forEach(l => { const k = cyl(.1, .1, .05, '#2A3050', l, 0, -.24, .1, {}, 6); k.rotation.x = Math.PI/2; tor(.095, .014, C.gold, l, 0, -.24, .125, {noOut:true}, Math.PI*2).rotation.z = Math.PI/6; cyl(.1, .1, .1, '#6b4423', l, 0, -.4, 0); box(.07, .06, .02, C.gold, l, 0, -.4, .1, {noOut:true}); });
+  r.arms.forEach(a => cyl(.085, .085, .1, '#2A3050', a.el, 0, -.2, 0));
+  const sh = node(r.bob, -.58, r.ty - .05, .32);
+  box(.85, 1.05, .12, '#8d99a1', sh, 0, 0, 0);
+  box(.75, .95, .02, '#6f7c84', sh, 0, 0, .07);
+  const dial = cyl(.14, .14, .06, '#d7dde0', sh, 0, .12, .1); dial.rotation.x = Math.PI/2;
+  for (let i = 0; i < 4; i++) { const sp = box(.025, .28, .02, '#2A3050', sh, 0, .12, .135, {noOut:true}); sp.rotation.z = i*Math.PI/4; }
+  box(.17, .14, .04, C.gold, sh, 0, -.27, .1); tor(.055, .018, C.gold, sh, 0, -.19, .1, {}, Math.PI);
+  for (const [x, y] of [[-.35, .45], [.35, .45], [-.35, -.45], [.35, -.45]]) sph(.03, '#d7dde0', sh, x, y, .075, {noOut:true});
+  r.arms[0].sh.rotation.set(-.6, 0, -.2); r.arms[0].el.rotation.x = -.6;
+  r.arms[1].sh.rotation.set(-.3, 0, .35); r.arms[1].el.rotation.x = -1.1;
+  return {...r, tick(t) { const k = Math.max(0, Math.sin(t*.9)); sh.position.y = r.ty - .05 + k*.25; sh.position.z = .32 + k*.1; }};
+});
+
+// ----- Edna -----
+mk('edna', 'Edna', 'Frontend, design e UI/UX', '#E5407F',
+  ['Miúda, cabeça grande e mãos na cintura, cheia de atitude', 'Chanel prateado com franja reta e óculos quadrados coral', 'Túnica azul-ardósia com drapeado assimétrico e meia-calça preta', 'Olhar de quem já sabe o que vai aprovar'],
+  'Assinatura: avalia de cima a baixo, inclina a cabeça e bate o pé.', () => {
+  const sk = '#f1c7a5';
+  const r = person({skin:sk, shirt:'#3f4a6b', pants:'#141417', shoes:'#141417', sleeve:'#3f4a6b', scale:.74, headS:1.42, leg:.38, torso:.26, armL:.2});
+  r.skinD = '#dca98a';
+  face(r, {brow:'#bfc3c7', browA:.12, iris:'#2a1e12', mouth:'smirk', lid:.5});
+  hairCap(r, '#c9cdd1', 1.05, 2.25, .328);
+  shell(.333, '#c9cdd1', r.head, -1.25, 2.5, .5, .55); // franja reta
+  for (const sd of [-1, 1]) { const sdp = box(.09, .34, .22, '#c9cdd1', r.head, sd*.28, -.1, .03); }
+  for (const sd of [-1, 1]) { const g = node(r.head, sd*.115, .03, .3); box(.15, .13, .02, '#e86a5a', g, 0, 0, 0, {noOut:true}); box(.12, .1, .016, '#cdeff7', g, 0, 0, .004, {transparent:true, opacity:.35}); }
+  box(.06, .02, .02, '#e86a5a', r.head, 0, .05, .3, {noOut:true});
+  cyl(.21, .27, .32, '#3f4a6b', r.bob, 0, r.hy - .06, 0);
+  const drape = box(.26, .55, .03, '#56628a', r.bob, .07, r.ty - .04, .17); drape.rotation.z = -.28;
+  handOnHip(r.arms[0], -1); handOnHip(r.arms[1], 1);
+  return {...r, tick(t) { r.head.rotation.z = Math.sin(t*.8)*.08; r.legs[1].rotation.x = -Math.max(0, Math.sin(t*5))*.15*(Math.sin(t*.6) > .3 ? 1 : 0); }};
+});
+
+// ----- Engine -----
+const codeTex = () => tex(128, 64, (g, w, h) => { g.fillStyle = '#efe3c4'; g.fillRect(0, 0, w, h); g.fillStyle = '#6b4423'; g.font = '700 44px monospace'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('{ }', w/2, h/2 + 2); });
+mk('engine', 'Engine', 'Backend', '#F26B1D',
+  ['Inventor de cabelo espetado bem alto, laranja com pontas amarelas, e mechas na frente', 'Óculos de proteção na testa e sorriso confiante', 'Túnica cor de linho até os joelhos, gola alta, botões de alamar e "{ }" no peito', 'Cinto de corda, bolsa de ferramentas, antebraços enfaixados e botas de pano'],
+  'Assinatura: aperta parafusos com a chave inglesa e solta faíscas.', () => {
+  const sk = '#f1c7a5';
+  const r = person({ears:true, skin:sk, shirt:'#efe3c4', pants:'#6b4a2e', shoes:'#d9c9a3', upper:'#efe3c4', arm:sk, leg:.5, torso:.32, armL:.26, headS:.95, shoeS:1.15});
+  r.skinD = '#dca98a';
+  face(r, {brow:'#d9651c', browT:1.3, browA:.28, iris:'#b8541c', mouth:'grin', lid:.25});
+  r.hTop += .42*r.s;
+  hairCap(r, '#e8822c', .9, 1.75, .31);
+  for (let i = 0; i < 9; i++) { const a = (i - 4)*.2; const sp = cone(.09, .62, i % 2 ? '#d9651c' : '#e8822c', r.head, Math.sin(a)*.2, .46 + Math.cos(a*1.4)*.06, -.03 - Math.abs(a)*.05); sp.rotation.z = -a*.7; sp.rotation.x = -.12; cone(.045, .16, '#f2c94c', sp, 0, .25, 0, {noOut:true}); }
+  for (const sd of [-1, 1]) { const lk = cone(.035, .3, '#e8822c', r.head, sd*.2, -.08, .2); lk.rotation.set(Math.PI, 0, sd*.15); }
+  for (const sd of [-1, 1]) { const g = cyl(.06, .06, .05, '#3a464f', r.head, sd*.1, .2, .25); g.rotation.x = Math.PI/2 - .4; const gl = put(new T.CircleGeometry(.045, 20), '#7fe3ff', r.head, sd*.1, .21, .28, {emissive:'#7fe3ff', emissiveIntensity:.4}); gl.rotation.x = -.4; }
+  cyl(.215, .3, .46, '#efe3c4', r.bob, 0, r.hy - .14, 0);
+  for (let i = 0; i < 12; i++) { const a = i/12*Math.PI*2; const z = cone(.05, .1, '#efe3c4', r.bob, Math.sin(a)*.27, r.hy - .41, Math.cos(a)*.27, {noOut:true}); z.rotation.x = Math.PI; }
+  cyl(.13, .14, .08, '#7a5233', r.bob, 0, r.top - .06, 0);
+  for (let i = 0; i < 4; i++) box(.07, .016, .02, '#6b4423', r.bob, .06, r.ty + .12 - i*.09, .165, {noOut:true});
+  put(new T.PlaneGeometry(.18, .09), new T.MeshToonMaterial({map:codeTex(), gradientMap:grad}), r.bob, -.08, r.ty + .1, .163);
+  tor(.21, .025, '#c9a26b', r.bob, 0, r.hy + .04, 0).rotation.x = Math.PI/2;
+  box(.15, .2, .1, '#e0d2b0', r.bob, .24, r.hy - .06, .06);
+  for (let i = 0; i < 3; i++) box(.025, .2, .025, '#7a5233', r.bob, .2 + i*.035, r.hy + .1, .06);
+  r.arms.forEach(a => { for (let k = 0; k < 3; k++) cyl(.062, .062, .035, '#ffffff', a.el, 0, -.06 - k*.045, 0, {noOut:true}); });
+  r.legs.forEach(l => { cyl(.09, .09, .18, '#d9c9a3', l, 0, -.4, 0); tor(.09, .012, '#7a5233', l, 0, -.34, 0, {noOut:true}).rotation.x = Math.PI/2; });
+  const wr = node(r.arms[1].hand, 0, .05, .04); box(.035, .26, .03, '#9aa6ad', wr, 0, .13, 0); tor(.045, .016, '#9aa6ad', wr, 0, .28, 0, {}, Math.PI*1.4);
+  const sparks = [0, 1, 2, 3].map(() => sph(.02, '#ffd36b', wr, 0, .3, 0, {noOut:true, emissive:'#ffd36b', emissiveIntensity:2}));
+  r.arms[1].sh.rotation.x = -.5; r.arms[1].el.rotation.x = -1.1; r.arms[0].sh.rotation.z = -.25; r.arms[0].el.rotation.z = .4;
+  return {...r, tick(t) { r.arms[1].sh.rotation.z = .2 + Math.sin(t*6)*.15; sparks.forEach((s, i) => { const u = (t*2 + i/4) % 1; s.position.set(Math.cos(i*1.7)*u*.15, .3 + u*.12, Math.sin(i*1.7)*u*.15); s.visible = u < .7; }); }};
+});
+
+// ----- Dadinho -----
+mk('dadinho', 'Dadinho', 'Cientista de dados', '#7048E8',
+  ['Alto e esguio, com cabeça de dado e sorrisão cheio de dentes', 'Olhar confiante de pálpebras baixas e bochechas rosadas', 'Fraque cobalto com cauda, colete claro e gravata-borboleta dourada grande', 'Luvas brancas, sapatões azul-claros e um d20 sempre por perto'],
+  'Assinatura: aponta para si mesmo, lança o d20 e confere o resultado.', () => {
+  const dc = '#f7f3ea';
+  const r = person({skin:dc, shirt:'#2b4a8b', pants:'#1f3566', shoes:'#c9d6f2', hand:'#ffffff', noHead:true, leg:.64, torso:.3, armL:.28, headS:1.05, shoeS:1.3});
+  box(.54, .5, .5, dc, r.head, 0, .04, 0);
+  const pip = (x, y, z, rx, ry) => { const p = put(new T.CircleGeometry(.042, 20), '#2b4a8b', r.head, x, y, z); p.rotation.set(rx, ry, 0); };
+  for (const [a, b] of [[-.14, .14], [0, 0], [.14, -.14], [-.14, -.14], [.14, .14]]) pip(a, .292, b, -Math.PI/2, 0);
+  for (const [a, b] of [[-.12, .16], [.12, -.04], [0, .06]]) pip(.272, b, a, 0, Math.PI/2);
+  for (const [a, b] of [[-.12, .16], [.12, -.04]]) pip(-.272, b, a, 0, -Math.PI/2);
+  r.eyes = [-1, 1].map(sd => { const g = node(r.head, sd*.11, .13, .252); put(new T.CircleGeometry(.055, 24), '#ffffff', g, 0, 0, 0); put(new T.CircleGeometry(.03, 20), '#141A3D', g, sd*.01, -.012, .002); put(new T.CircleGeometry(.058, 24, 0, Math.PI), dc, g, 0, -.004, .004); box(.12, .012, .004, '#141A3D', g, 0, -.004, .005, {noOut:true}); return g; });
+  put(new T.CircleGeometry(.15, 28, Math.PI, Math.PI), '#ffffff', r.head, 0, .01, .252);
+  tor(.15, .012, '#141A3D', r.head, 0, .01, .253, {noOut:true}, Math.PI).rotation.z = Math.PI;
+  box(.3, .01, .004, '#141A3D', r.head, 0, .01, .254, {noOut:true});
+  for (let i = -2; i <= 2; i++) box(.006, .06, .004, '#141A3D', r.head, i*.05, -.03, .254, {noOut:true});
+  box(.3, .008, .004, '#141A3D', r.head, 0, -.06, .254, {noOut:true});
+  for (const sd of [-1, 1]) put(new T.CircleGeometry(.04, 20), '#f29bb0', r.head, sd*.2, .02, .252);
+  box(.22, .3, .05, '#8fa9e0', r.bob, 0, r.ty + .04, .16);
+  for (let i = 0; i < 3; i++) sph(.02, dc, r.bob, 0, r.ty + .12 - i*.09, .19, {noOut:true});
+  for (const sd of [-1, 1]) { const lp = box(.09, .3, .03, '#23407a', r.bob, sd*.12, r.ty + .08, .15); lp.rotation.z = -sd*.3; }
+  for (const sd of [-1, 1]) { const w = cone(.08, .16, C.gold, r.bob, sd*.08, r.top - .1, .2, {}, 4); w.rotation.z = sd*Math.PI/2; }
+  sph(.035, C.gold, r.bob, 0, r.top - .1, .22);
+  for (const sd of [-1, 1]) { const tl = box(.14, .5, .04, '#2b4a8b', r.bob, sd*.09, r.hy - .12, -.17); tl.rotation.x = .2; }
+  r.arms.forEach(a => cyl(.07, .07, .05, '#ffffff', a.el, 0, -.18, 0));
+  const d20 = put(new T.IcosahedronGeometry(.1, 0), '#E63B2E', r.bob, .4, r.top + .2, .15, {flatShading:true});
+  r.arms[1].sh.rotation.set(-.35, 0, .2); r.arms[1].el.rotation.set(-.5, 0, -1.7);
+  handOnHip(r.arms[0], -1);
+  return {...r, tick(t) { const u = (t*.7) % 1; d20.position.y = r.top + .2 + Math.sin(u*Math.PI)*.5; d20.rotation.set(t*3, t*2.3, 0); r.head.rotation.z = Math.sin(t*1.2)*.08; }};
+});
+
+// ----- Friday -----
+mk('friday', 'Friday', 'Comunicação', '#F5B700',
+  ['Baixinha de cabeça grande e cabelo preto comprido', 'Boné azul-marinho de aba larga com um balãozinho amarelo na frente', 'Moletom amarelo-sol largo com cordões, short preto e meias escuras', 'Tênis enormes azul-marinho e microfone perto da boca'],
+  'Assinatura: canta no microfone e o balão de fala anima, como quem está digitando.', () => {
+  const sk = '#f6d0bf';
+  const r = person({skin:sk, shirt:'#f2c230', pants:'#141417', shoes:'#2b2f5c', sole:'#f2f2f2', sleeve:'#f2c230', scale:.8, headS:1.32, leg:.36, torso:.3, armL:.24, wide:1.18, shoeS:1.45});
+  r.skinD = '#e8b4a0';
+  face(r, {brow:'#141417', browA:.06, iris:'#141417', cheek:'#f08a8a', mouth:'smirk', lid:.2, eyeS:1.1});
+  hairCap(r, '#141417', 1.05, 2.25, .318);
+  const back = box(.5, .7, .1, '#141417', r.head, 0, -.36, -.2); back.rotation.x = .1;
+  for (const sd of [-1, 1]) cap(.05, .32, '#141417', r.head, sd*.27, -.22, .08);
+  shell(.338, '#2b2f5c', r.head, 0, Math.PI*2, 0, 1.08);
+  const brim = put(new T.CylinderGeometry(.26, .26, .03, 24, 1, false, -Math.PI/2, Math.PI), '#2b2f5c', r.head, 0, .15, .2); brim.rotation.x = .12;
+  const badge = box(.13, .09, .02, '#f2c230', r.head, 0, .24, .3); badge.rotation.x = -.5;
+  for (const sd of [-1, 1]) cyl(.008, .008, .18, '#ffffff', r.bob, sd*.05, r.ty + .04, .17, {noOut:true});
+  box(.24, .12, .04, '#e0ad1c', r.bob, 0, r.ty - .14, .15);
+  const hood = tor(.17, .055, '#e0ad1c', r.bob, 0, r.top - .04, -.1); hood.rotation.x = 1.2;
+  r.legs.forEach(l => cyl(.075, .075, .2, '#2b2f5c', l, 0, -.3, 0));
+  const mic = node(r.arms[1].hand, 0, .04, .03); cyl(.025, .02, .18, '#141A3D', mic, 0, .06, 0); sph(.06, '#5b6870', mic, 0, .17, 0);
+  const bub = node(r.head, .34, .5, 0); box(.36, .2, .05, C.white, bub, 0, 0, 0); const tl = cone(.04, .1, C.white, bub, -.1, -.12, 0, {noOut:true}, 3); tl.rotation.z = .5;
+  const dots = [-.09, 0, .09].map(x => sph(.026, '#141A3D', bub, x, 0, .03, {noOut:true}));
+  r.arms[1].sh.rotation.set(-.5, 0, .25); r.arms[1].el.rotation.x = -1.7; r.arms[0].sh.rotation.z = -.35;
+  return {...r, tick(t) { r.arms[1].sh.rotation.x = -.5 + Math.sin(t*3)*.1; dots.forEach((d, i) => { d.position.y = Math.max(0, Math.sin(t*6 - i*.9))*.035; }); r.bob.rotation.z = Math.sin(t*3)*.04; }};
+});
+CH = R;
+
+}
+
+// ---------- Time no escritório: caminhos, mesas e simulação ----------
+const P = {};
+const N = (id, x, z, loc) => (P[id] = {id, x, z, loc, adj:[]});
+const E = (a, b) => { P[a].adj.push(b); P[b].adj.push(a); };
+// corredor e recepção
+N('rh', -9.5, -4.25, 'recepção'); N('rs', -7.5, -4.3, 'recepção');
+N('c0', -7.5, 0, 'corredor'); N('c1', -4.4, 0, 'corredor'); N('c2', -1.1, 0, 'corredor'); N('c3', 1, 0, 'corredor'); N('c4', 3.2, 0, 'corredor');
+N('d', 4.6, 0, 'sala de trabalho'); N('wn', 4.9, -2.6, 'sala de trabalho'); N('ws', 4.9, 2.6, 'sala de trabalho'); N('deliver', 5.15, -1.1, 'sala de trabalho');
+E('rh', 'rs'); E('rs', 'c0'); E('c0', 'c1'); E('c1', 'c2'); E('c2', 'c3'); E('c3', 'c4'); E('c4', 'd'); E('d', 'wn'); E('d', 'ws'); E('d', 'deliver');
+// mesas: fileira norte (4) e sul (3)
+const SEAT = {lupinha:['A', 0], timao:['A', 1], braum:['A', 2], edna:['A', 3], rafiki:['B', 0], engine:['B', 1], dadinho:['B', 2], friday:['B', 3]};
+const XA = [5.6, 7.35, 9.1, 10.85], XB = [5.6, 7.35, 9.1, 10.85];
+XA.forEach((x, i) => { N('an' + i, x, -3.6, 'sala de trabalho'); E(i ? 'an' + (i - 1) : 'wn', 'an' + i); });
+XB.forEach((x, i) => { N('as' + i, x, 3.6, 'sala de trabalho'); E(i ? 'as' + (i - 1) : 'ws', 'as' + i); });
+Object.entries(SEAT).forEach(([id, [row, i]]) => { const a = row === 'A'; N('seat_' + id, a ? XA[i] : XB[i], a ? -4.45 : 4.45, 'sala de trabalho'); E((a ? 'an' : 'as') + i, 'seat_' + id); P['seat_' + id].ry = a ? Math.PI : 0; P['seat_' + id].scr = a ? i : 4 + i; });
+N('seat_stark', 5.7, 0, 'sala de trabalho'); P.seat_stark.ry = Math.PI/2; E('d', 'seat_stark');
+// lugares livres: open space, café e banheiro
+N('cf', -1.1, 1.9, 'café'); E('c2', 'cf'); N('bd', 1, 1.85, 'banheiro'); E('c3', 'bd');
+const SPOTS = [
+  ['o1', -5.6, -2.2, 'open space', 'c1'], ['o2', -3.3, -2.3, 'open space', 'c1'], ['o3', -.9, -3.1, 'open space', 'c2'], ['o4', .2, -5.7, 'open space', 'c2'], ['o5', 3.3, -2.4, 'open space', 'c4'], ['o6', -6.4, -1.3, 'open space', 'c1'],
+  ['k1', -5.7, 2.3, 'café', 'cf'], ['k2', -3.1, 3.8, 'café', 'cf'], ['k3', -4.9, 4.4, 'café', 'cf'], ['k4', -1.5, 6.1, 'café', 'cf'],
+  ['b1', .9, 4.9, 'banheiro', 'bd'], ['b2', 1.7, 3.4, 'banheiro', 'bd'],
+];
+SPOTS.forEach(([id, x, z, loc, link]) => { N(id, x, z, loc); E(link, id); });
+const spotIds = SPOTS.map(s => s[0]);
+function route(a, b) {
+  const prev = {[a]:null}, q = [a];
+  while (q.length) { const n = q.shift(); if (n === b) break; for (const m of P[n].adj) if (!(m in prev)) { prev[m] = n; q.push(m); } }
+  const out = []; for (let n = b; n; n = prev[n]) out.unshift(n); return out;
+}
+
+// telas das mesas: acendem na cor de quem está sentado
+const scrMat = screens.slice(0, 8).map(s => (s.material = new T.MeshStandardMaterial({color:'#2a333a', emissive:'#000000', roughness:.3})));
+
+// atividades de exemplo de cada agente
+const TASKS = {
+  rafiki:['Brief do novo app de agendamento', 'Priorizar o backlog do trimestre', 'Critérios de aceite do checkout', 'Recorte do MVP do app', 'Métrica de sucesso do onboarding'],
+  lupinha:['Comparar 3 ferramentas de e-mail marketing', 'Levantar concorrentes do app', 'Resumir a LGPD para o cadastro de clientes', 'Benchmark de preços de planos', 'Mapear fornecedores de pagamento'],
+  timao:['Testar o fluxo de cadastro', 'Rodar os testes da API de pagamentos', 'Reproduzir o bug do login no celular', 'Conferir estados de erro e vazio', 'Teste de regressão da versão nova'],
+  braum:['Revisar segredos e variáveis de ambiente', 'Mapear os dados pessoais coletados', 'Checar dependências vulneráveis', 'Parecer de deploy da versão nova', 'Revisar permissões de acesso ao banco'],
+  edna:['Protótipo da tela de onboarding', 'Ajustar contraste para acessibilidade', 'Componentes do design system', 'Versão mobile do painel', 'Fluxo de checkout em 3 passos'],
+  engine:['Criar o endpoint de pedidos', 'Migration da tabela de usuários', 'Integração com o gateway de pagamento', 'Logs e tratamento de erros da API', 'Fila de envio de e-mails'],
+  dadinho:['Definir o KPI de retenção', 'Dashboard de vendas semanal', 'Analisar o teste A/B do checkout', 'Previsão de demanda do mês', 'Limpar a base de clientes duplicados'],
+  friday:['Texto do onboarding', 'Release notes da versão', 'Post de lançamento', 'E-mail de boas-vindas', 'Resumo executivo da semana'],
+};
+const pick = a => a[Math.floor(Math.random()*a.length)];
+
+const AG = CH.map((c, i) => {
+  const a = {...c, i, node:null, path:[], after:null, sit:false, state:'free', task:null, done:[], wait:0, until:0, ry:0, walkT:0, spot:null};
+  scene.add(c.root);
+  c.root.traverse(o => { o.userData.aid = i; });
+  a.arms.forEach(m => { m.base = m.sh.rotation.clone(); });
+  a.legs.forEach(l => { l.rotation.x = 0; });
+  a.y0 = a.bob.position.y;
+  if (TASKS[a.id]) a.done = [TASKS[a.id][3], TASKS[a.id][4]];
+  return a;
+});
+const byId = id => AG.find(a => a.id === id);
+const STARK = byId('stark'), DAN = byId('danthzz');
+STARK.state = 'work'; STARK.task = 'Organizando o Quadro do Stark'; STARK.until = 8; STARK.done = ['Passou "Protótipo da tela de onboarding" para Edna', 'Passou "Criar o endpoint de pedidos" para Engine'];
+DAN.state = 'home'; DAN.done = ['Levou "Criar o endpoint de pedidos" ao Stark'];
+
+function place(a, id) { const n = P[id]; a.node = id; a.root.position.set(n.x, 0, n.z); }
+function sitDown(a) {
+  const n = P[a.node]; a.sit = true; a.ry = n.ry; a.root.rotation.y = n.ry; a.root.position.y = .52 - a.hy*a.s;
+  a.legs.forEach(l => { l.rotation.x = -Math.PI/2; });
+  if (n.scr !== undefined) { scrMat[n.scr].color.copy(lin(a.color)); scrMat[n.scr].emissive.copy(lin(a.color)); scrMat[n.scr].emissiveIntensity = .9; }
+}
+function standUp(a) {
+  if (!a.sit) return; a.sit = false; a.root.position.y = 0; a.legs.forEach(l => { l.rotation.x = 0; });
+  const n = P[a.node]; if (n.scr !== undefined) { scrMat[n.scr].color.copy(lin('#2A3050')); scrMat[n.scr].emissive.set('#000000'); }
+}
+function goTo(a, id, then) { standUp(a); a.path = route(a.node, id).slice(1); a.after = then || null; }
+function wander(a) {
+  const taken = new Set(AG.filter(o => o !== a && o.spot).map(o => o.spot));
+  const free = spotIds.filter(s => !taken.has(s) && s !== a.spot);
+  a.spot = pick(free);
+  goTo(a, a.spot, () => { a.wait = 6 + Math.random()*10; a.ry = Math.random()*Math.PI*2; });
+}
+function setWork(a, task) {
+  if (a === STARK || a === DAN) return;
+  const pool = TASKS[a.id].filter(t => !a.done.includes(t));
+  a.state = 'work'; a.task = task || pick(pool.length ? pool : TASKS[a.id]);
+  a.spot = null; a.until = performance.now()/1000 + 30 + Math.random()*25;
+  goTo(a, 'seat_' + a.id, () => sitDown(a));
+}
+function setFree(a) {
+  if (a === STARK || a === DAN) return;
+  if (a.task) { a.done.unshift(a.task); a.done = a.done.slice(0, 6); }
+  a.task = null; a.state = 'free'; wander(a);
+}
+// Stark: em uso enquanto recebe e delega; livre, circula pelo escritório
+const DELEGA = 7; // segundos atualizando o quadro depois de passar a demanda
+function starkCall() {
+  if (STARK.state === 'work') return;
+  STARK.state = 'work'; STARK.task = 'Voltando à mesa para receber uma demanda'; STARK.spot = null;
+  goTo(STARK, 'seat_stark', () => { sitDown(STARK); if (DAN.state === 'going' || DAN.state === 'deliver') STARK.task = 'Esperando a demanda do Danthzz'; });
+}
+function starkFree() {
+  if (STARK.task) { STARK.done.unshift(STARK.task.replace('Passando', 'Passou')); STARK.done = STARK.done.slice(0, 6); }
+  STARK.task = null; STARK.state = 'free'; wander(STARK);
+}
+const starkAtDesk = () => STARK.sit && STARK.node === 'seat_stark' && !STARK.path.length;
+// estado inicial
+place(STARK, 'seat_stark'); sitDown(STARK);
+place(DAN, 'rh'); DAN.ry = 0; DAN.wait = 3;
+AG.forEach(a => {
+  if (a === STARK || a === DAN) return;
+  if (['lupinha', 'edna', 'engine'].includes(a.id)) { a.state = 'work'; a.task = TASKS[a.id][0]; a.until = 20 + Math.random()*30; place(a, 'seat_' + a.id); sitDown(a); }
+  else { const taken = new Set(AG.map(o => o.spot)); a.spot = spotIds.find(s => !taken.has(s) && Math.random() < .5) || spotIds.find(s => !taken.has(s)); place(a, a.spot); a.ry = Math.random()*6; a.wait = 2 + Math.random()*8; }
+});
+
+// ciclo do Danthzz: recepção → rota → Stark → passa a demanda → volta
+let paused = false;
+function danCycle() {
+  const free = AG.filter(a => a.state === 'free' && a !== STARK && a !== DAN);
+  if (!free.length) { DAN.wait = 5; return; }
+  const who = pick(free), text = pick(TASKS[who.id].filter(t => !who.done.includes(t)).length ? TASKS[who.id].filter(t => !who.done.includes(t)) : TASKS[who.id]);
+  DAN.state = 'going'; DAN.task = `Levando "${text}" ao Stark`; DAN.demand = {who, text};
+  starkCall();
+  goTo(DAN, 'deliver', () => {
+    DAN.state = 'deliver'; DAN.ry = Math.PI/2; DAN.wait = 2.2; starkCall();
+    DAN.after2 = () => {
+      let {who, text} = DAN.demand; if (who.state !== 'free') who = AG.find(a => a.state === 'free') || who;
+      STARK.task = `Passando "${text}" para ${who.name}`; STARK.until = performance.now()/1000 + DELEGA;
+      setWork(who, text);
+      DAN.done.unshift(`Levou "${text}" ao Stark`); DAN.done = DAN.done.slice(0, 6);
+      DAN.task = 'Voltando para a recepção'; DAN.state = 'back';
+      goTo(DAN, 'rh', () => { DAN.state = 'home'; DAN.task = null; DAN.ry = 0; DAN.wait = 8 + Math.random()*8; });
+    };
+  });
+}
+
+const SPEED = 1.5;
+function simUpdate(dt, t) {
+  AG.forEach(a => {
+    a.arms.forEach(m => m.sh.rotation.copy(m.base));
+    let walking = false;
+    if (a.path.length) {
+      walking = true;
+      const n = P[a.path[0]], p = a.root.position, dx = n.x - p.x, dz = n.z - p.z, d = Math.hypot(dx, dz), step = SPEED*dt;
+      if (d <= step) { p.x = n.x; p.z = n.z; a.node = a.path.shift(); }
+      else { p.x += dx/d*step; p.z += dz/d*step; a.ry = Math.atan2(dx, dz); }
+    } else if (a.after) { const f = a.after; a.after = null; f(); }
+    // giro suave
+    let dr = a.ry - a.root.rotation.y; dr = Math.atan2(Math.sin(dr), Math.cos(dr)); a.root.rotation.y += dr*Math.min(1, dt*8);
+    if (walking) {
+      a.walkT += dt*9;
+      const s = Math.sin(Math.floor(a.walkT/.75)*.75); // pose em dois
+      a.legs[0].rotation.x = s*.55; a.legs[1].rotation.x = -s*.55;
+      a.arms[0].sh.rotation.x = a.arms[0].base.x - s*.35; a.arms[1].sh.rotation.x = a.arms[1].base.x + s*.35;
+      a.bob.position.y = a.y0 + Math.abs(Math.cos(a.walkT))*.04;
+    } else {
+      if (!a.sit) a.legs.forEach(l => { l.rotation.x = 0; });
+      a.bob.position.y = a.y0;
+      if (a.sit && a !== STARK) { for (const [k, m] of a.arms.entries()) { m.sh.rotation.x = -1.05 + Math.sin(t*14 + k*2)*.08; m.sh.rotation.z = (k ? 1 : -1)*.12; } }
+      else if (!reduce) a.tick(Math.floor((t + a.i*.7)*12)/12);
+    }
+    if (!reduce) { const bl = ((t + a.i*.37) % (2.6 + a.i*.3)) < .12; a.eyes.forEach(e => { e.scale.y = bl ? .15 : 1; }); }
+    if (paused || walking || a.path.length || a.after) return;
+    // decisões
+    if (a === DAN) {
+      if (a.state === 'deliver') { if (starkAtDesk()) a.wait -= dt; if (a.wait <= 0 && a.after2) { const f = a.after2; a.after2 = null; f(); } }
+      else if (a.state === 'home') { a.wait -= dt; if (a.wait <= 0) danCycle(); }
+    } else if (a === STARK) {
+      if (a.state === 'free') { a.wait -= dt; if (a.wait <= 0) wander(a); }
+      else if (a.sit && t > (a.until || 0) && DAN.state !== 'going' && DAN.state !== 'deliver') starkFree();
+    } else {
+      if (a.state === 'free') { a.wait -= dt; if (a.wait <= 0) wander(a); }
+      else if (a.state === 'work' && a.sit && t > a.until) setFree(a);
+    }
+  });
+}
+
+// ---------- rótulos dos personagens e cartão ----------
+const nameBox = document.getElementById('names');
+AG.forEach(a => {
+  const b = document.createElement('button'); b.className = 'who'; b.type = 'button';
+  const dot = document.createElement('i'); dot.style.background = a.color; b.append(dot, document.createTextNode(a.name));
+  b.addEventListener('click', () => select(a.i)); nameBox.append(b); a.lbl = b; a.dot = dot;
+});
+const card = document.getElementById('card'), $ = id => document.getElementById(id);
+let sel = -1;
+const where = a => P[a.node]?.loc || 'corredor';
+function status(a) {
+  if (a === DAN) return a.state === 'home' ? 'Na recepção' : a.state === 'deliver' ? (starkAtDesk() ? 'Entregando ao Stark' : 'Esperando o Stark voltar à mesa') : 'Na rota das demandas';
+  if (a === STARK) { if (a.state === 'work') return a.sit ? 'Em uso · delegando na mesa' : 'Em uso · voltando para a mesa'; return a.path.length ? 'Livre · circulando, indo para ' + P[a.spot]?.loc : 'Livre · circulando, ' + where(a); }
+  if (a.state === 'work') return a.sit ? 'Em uso · na mesa' : 'Em uso · indo para a mesa';
+  return a.path.length ? 'Livre · indo para ' + P[a.spot]?.loc : 'Livre · ' + where(a);
+}
+function now(a) {
+  if (a.task) return a.task;
+  if (a === DAN) return 'Aguardando a próxima demanda';
+  if (a === STARK) return 'Sem demanda para delegar: circulando pelo escritório';
+  return `Nada no momento: está ${where(a) === 'café' ? 'tomando um café' : where(a) === 'banheiro' ? 'no banheiro' : ({'recepção':'na ', 'sala de trabalho':'na '}[where(a)] || 'no ') + where(a)}`;
+}
+function fill() {
+  if (sel < 0) return;
+  const a = AG[sel];
+  $('c-name').textContent = a.name; $('c-role').textContent = a.role; card.style.setProperty('--ag', a.color);
+  $('c-status').textContent = status(a);
+  $('c-now').textContent = now(a);
+  const ul = $('c-done'); ul.innerHTML = '';
+  (a.done.length ? a.done.slice(0, 4) : ['Nada ainda']).forEach(t => { const li = document.createElement('li'); li.textContent = t; ul.append(li); });
+  const btn = $('c-toggle');
+  btn.hidden = a === STARK || a === DAN;
+  btn.textContent = a.state === 'work' ? 'Liberar' : 'Colocar em uso';
+}
+function select(i) {
+  sel = i; card.classList.toggle('on', i >= 0); fill();
+  if (i < 0) return;
+  const p = AG[i].root.position;
+  const to = {p:new T.Vector3(p.x + 5, 6.5, p.z + 6), t:new T.Vector3(p.x, .8, p.z)};
+  if (reduce) { camera.position.copy(to.p); controls.target.copy(to.t); } else tween = {from:{p:camera.position.clone(), t:controls.target.clone()}, to, t0:performance.now(), d:900};
+  document.querySelectorAll('#nav button').forEach(b => b.id.startsWith('v-') && b.setAttribute('aria-pressed', false));
+}
+$('close').addEventListener('click', () => select(-1));
+$('c-toggle').addEventListener('click', () => { const a = AG[sel]; if (!a) return; a.state === 'work' ? setFree(a) : setWork(a); fill(); });
+$('pause').addEventListener('click', e => { paused = !paused; e.currentTarget.textContent = paused ? 'Retomar simulação' : 'Pausar simulação'; e.currentTarget.setAttribute('aria-pressed', paused); });
+setInterval(fill, 500);
+const ray = new T.Raycaster(), ptr = new T.Vector2(); let down = null;
+renderer.domElement.addEventListener('pointerdown', e => { down = [e.clientX, e.clientY]; });
+renderer.domElement.addEventListener('pointerup', e => {
+  if (!down || Math.hypot(e.clientX - down[0], e.clientY - down[1]) > 6) return;
+  const rc = renderer.domElement.getBoundingClientRect();
+  ptr.set((e.clientX - rc.left)/rc.width*2 - 1, -(e.clientY - rc.top)/rc.height*2 + 1);
+  ray.setFromCamera(ptr, camera);
+  const hit = ray.intersectObjects(AG.map(a => a.root), true)[0];
+  if (hit) select(hit.object.userData.aid);
+});
+const tv = new T.Vector3();
+function placeNames(w, h) {
+  AG.forEach(a => {
+    tv.copy(a.root.position); tv.y += a.hTop + .12; tv.project(camera);
+    a.lbl.style.display = tv.z < 1 ? '' : 'none';
+    a.lbl.style.transform = `translate(${(tv.x*.5 + .5)*w}px,${(-tv.y*.5 + .5)*h}px) translate(-50%,-100%)`;
+    a.lbl.classList.toggle('busy', a.state === 'work' || (a === DAN && a.state !== 'home'));
+    a.lbl.setAttribute('aria-pressed', sel === a.i);
+  });
+}
+
+// ---------- Rótulos dos ambientes ----------
+const rooms = []; // nomes dos cômodos só na barra de vistas, para não pesar a cena
+const lblBox = document.getElementById('labels');
+rooms.forEach(r => { const d = document.createElement('div'); d.className = 'lbl'; const a = document.createElement('span'); a.textContent = r.n; d.append(a); lblBox.append(d); r.el = d; r.v = new T.Vector3(...r.p); });
+
+// ---------- Vistas ----------
+const views = {
+  'v-geral': {p:[8.8, 28.7, 19.2], t:[-1.5, 0, -1.2]},
+  'v-rec': {p:[-2.2, 7.5, .6], t:[-9.5, 0, -1.2]},
+  'v-trab': {p:[15, 10, 7.5], t:[8, 0, -.3]},
+  'v-open': {p:[1.5, 8.5, 5.5], t:[-2, 0, -4]},
+  'v-cafe': {p:[1.5, 8, 12], t:[-3.6, 0, 4]},
+  'v-wc': {p:[6.5, 7, 10.5], t:[2, 0, 4]},
+};
+
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let tween = null, current = 'v-geral';
+function go(id, instant) {
+  current = id;
+  document.querySelectorAll('#nav button').forEach(b => b.setAttribute('aria-pressed', b.id === id));
+  const v = views[id];
+  const to = {p:new T.Vector3(...v.p), t:new T.Vector3(...v.t)};
+  if (instant || reduce) { camera.position.copy(to.p); controls.target.copy(to.t); tween = null; return; }
+  tween = {from:{p:camera.position.clone(), t:controls.target.clone()}, to, t0:performance.now(), d:1000};
+}
+document.getElementById('nav').addEventListener('click', e => { const b = e.target.closest('button'); if (b && views[b.id]) { go(b.id); select(-1); } });
+
+// ---------- Tamanho e loop ----------
+function resize() { const w = stage.clientWidth, h = stage.clientHeight; renderer.setSize(w, h); camera.aspect = w / h; camera.fov = w < 700 ? 50 : 38; camera.updateProjectionMatrix(); }
+const ro = new ResizeObserver(resize); ro.observe(stage); resize();
+
+const tmp = new T.Vector3();
+function frame(now) {
+  if (tween) {
+    let k = Math.min(1, (now - tween.t0) / tween.d); k = k < .5 ? 4*k*k*k : 1 - (-2*k + 2)**3/2;
+    camera.position.lerpVectors(tween.from.p, tween.to.p, k); controls.target.lerpVectors(tween.from.t, tween.to.t, k);
+    if (k >= 1) tween = null;
+  }
+  controls.update();
+  const dt = Math.min(.05, (now - (frame.last || now))/1000); frame.last = now;
+  simUpdate(dt, now/1000);
+  renderer.render(scene, camera);
+  const w = stage.clientWidth, h = stage.clientHeight;
+  placeNames(w, h);
+  rooms.forEach(r => { tmp.copy(r.v).project(camera); const vis = tmp.z < 1; r.el.style.display = vis ? '' : 'none'; r.el.style.transform = `translate(${(tmp.x*.5 + .5)*w}px,${(-tmp.y*.5 + .5)*h}px) translate(-50%,-50%)`; });
+  requestAnimationFrame(frame);
+}
+const hot = window.claude?.hot;
+hot?.snapshot?.(() => ({view: current}));
+const start = d => { go(d?.view && views[d.view] ? d.view : 'v-geral', true); document.getElementById('load').remove(); requestAnimationFrame(frame); };
+hot?.ready ? hot.ready(start) : start(hot?.data ?? {});
+}
+</script>
+</body>
+</html>
